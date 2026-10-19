@@ -15,7 +15,7 @@
   function setText(node, value) { if (node && value) node.textContent = value; }
 
   function caseHeadings() {
-    return Array.prototype.slice.call(document.querySelectorAll('main.case-study-wrap > h2.case-section-heading'));
+    return Array.prototype.slice.call(document.querySelectorAll('main.case-study-wrap > h2'));
   }
 
   function setHeading(headings, index, value) {

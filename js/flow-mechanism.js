@@ -88,12 +88,14 @@
     return g;
   }
 
-  function figure(svg, caption) {
+  function figure(svgs, caption) {
     var fig = document.createElement('figure');
     fig.className = 'mechanism-figure flow-mechanism';
     var scroller = document.createElement('div');
     scroller.className = 'mechanism-scroller';
-    scroller.appendChild(svg);
+    svgs[0].classList.add('mf-wide');
+    if (svgs[1]) svgs[1].classList.add('mf-narrow');
+    svgs.forEach(function (svg) { scroller.appendChild(svg); });
     fig.appendChild(scroller);
     var cap = document.createElement('figcaption');
     cap.textContent = caption;
@@ -200,6 +202,89 @@
     return svg;
   }
 
+  /* Narrow-screen drawings: same data-step numbers, stacked vertically. */
+  var NW = 360;
+
+  function vEdge(parent, step, x, y1, y2, markerId, extraClass) {
+    return edge(parent, step, x, y1, x, y2, markerId, extraClass);
+  }
+
+  function buildArchitectureNarrow(stages, markerId) {
+    var frameW = NW - 36;
+    var chipW = (frameW - 28) / 2;
+    var chipChars = Math.floor((chipW - 20) / 5.9);
+    var svg = svgEl('svg', { class: 'mechanism-svg', role: 'presentation', 'aria-hidden': 'true', focusable: 'false' });
+    marker(svgEl('defs', {}, svg), markerId);
+    var y = 8;
+    stages.forEach(function (stage, i) {
+      var title = wrap(stage.title, 44, 2);
+      var rows = [];
+      for (var j = 0; j < stage.nodes.length; j += 2) rows.push(stage.nodes.slice(j, j + 2));
+      var heights = rows.map(function (pair) {
+        return Math.max.apply(null, pair.map(function (n) { return wrap(n.label, chipChars, 2).length > 1 ? 40 : 30; }));
+      });
+      var headH = 44 + title.length * 15;
+      var frameH = headH + heights.reduce(function (a, h) { return a + h + 8; }, 0) + 6;
+      var g = svgEl('g', { class: 'm-node mf-stage', 'data-step': i + 1 }, svg);
+      svgEl('rect', { class: 'mf-frame', x: 18, y: y, width: frameW, height: frameH, rx: 10 }, g);
+      lines(g, 32, y + 22, [String(i + 1).padStart(2, '0') + ' · ' + (stage.badge || '').toUpperCase()], 'm-band mf-left', 0);
+      lines(g, 32, y + 42, title, 'm-hd mf-left', 15);
+      var cy = y + headH;
+      rows.forEach(function (pair, r) {
+        pair.forEach(function (node, c) {
+          var x = 28 + c * (chipW + 8);
+          var labelRows = wrap(node.label, chipChars, 2);
+          var chip = svgEl('g', { class: 'mf-chip k-' + node.kind }, g);
+          svgEl('rect', { class: 'mf-chip-box', x: x, y: cy, width: chipW, height: heights[r], rx: 6 }, chip);
+          svgEl('rect', { class: 'mf-stripe', x: x, y: cy, width: 4, height: heights[r], rx: 2 }, chip);
+          lines(chip, x + 11, cy + (labelRows.length > 1 ? 16 : 19), labelRows, 'mf-chip-text', 13);
+        });
+        cy += heights[r] + 8;
+      });
+      y += frameH;
+      if (i < stages.length - 1) { vEdge(svg, i + 2, NW / 2, y + 2, y + 26, markerId); y += 30; }
+    });
+    var legend = svgEl('g', { class: 'mf-legend' }, svg);
+    KIND_LABELS.forEach(function (entry, k) {
+      var lx = 18 + (k % 2) * 160;
+      var ly = y + 26 + Math.floor(k / 2) * 18;
+      svgEl('rect', { class: 'mf-stripe k-' + entry[0], x: lx, y: ly - 9, width: 10, height: 10, rx: 2 }, legend);
+      lines(legend, lx + 16, ly, [entry[1]], 'm-tag mf-left', 0);
+    });
+    svg.setAttribute('viewBox', '0 0 ' + NW + ' ' + (y + 26 + 18 + 12));
+    return svg;
+  }
+
+  function buildExecutionNarrow(lanes, markerId) {
+    var gap = 10;
+    var colW = (NW - 36 - gap * (lanes.length - 1)) / lanes.length;
+    var chars = Math.floor((colW - 12) / 6.1);
+    var rowsCount = Math.max.apply(null, lanes.map(function (l) { return l.steps.length; }));
+    var svg = svgEl('svg', { class: 'mechanism-svg', role: 'presentation', 'aria-hidden': 'true', focusable: 'false' });
+    marker(svgEl('defs', {}, svg), markerId);
+    var titleRows = lanes.map(function (lane) { return lane.steps.map(function (s) { return wrap(s.title, chars, 4); }); });
+    var maxLines = Math.max.apply(null, titleRows.map(function (r) { return Math.max.apply(null, r.map(function (x) { return x.length; }).concat([1])); }));
+    var cellH = 24 + maxLines * 13;
+    var rowGap = 24;
+    var top = 34;
+    lanes.forEach(function (lane, l) {
+      var x = 18 + l * (colW + gap);
+      var col = svgEl('g', { class: 'mf-row lane-' + lane.kind, 'data-flow-kind': lane.kind }, svg);
+      svgEl('rect', { class: 'mf-stripe', x: x, y: 8, width: colW, height: 3, rx: 1.5 }, col);
+      lines(col, x, 26, [LANE_LABELS[lane.kind] || lane.title], 'm-hd mf-left', 0);
+      lane.steps.forEach(function (step, r) {
+        var y = top + r * (cellH + rowGap);
+        var g = svgEl('g', { class: 'm-node mf-cell', 'data-step': r + 1 }, col);
+        svgEl('rect', { x: x, y: y, width: colW, height: cellH, rx: 7 }, g);
+        lines(g, x + 7, y + 13, [String(r + 1).padStart(2, '0')], 'm-new mf-left', 0);
+        lines(g, x + 7, y + 28, titleRows[l][r], 'mf-cell-title', 13);
+        if (r < lane.steps.length - 1) vEdge(col, r + 2, x + colW / 2, y + cellH + 1, y + cellH + rowGap - 3, markerId, 'lane-' + lane.kind);
+      });
+    });
+    svg.setAttribute('viewBox', '0 0 ' + NW + ' ' + (top + rowsCount * (cellH + rowGap) - rowGap + 10));
+    return svg;
+  }
+
   function hideVisually(node) {
     if (node) node.classList.add('mf-source');
   }
@@ -222,7 +307,7 @@
       if (handDrawn) {
         hideVisually(overview);
       } else {
-        var arch = figure(buildArchitecture(stages, 'mfa-' + uid),
+        var arch = figure([buildArchitecture(stages, 'mfa-' + uid), buildArchitectureNarrow(stages, 'mfan-' + uid)],
           'Each stage lights in turn and the dots trace the hand-off to the next. Colour marks experience, service, data, and external or operational boundaries.');
         track.parentNode.insertBefore(arch, track);
         hideVisually(track);
@@ -233,7 +318,7 @@
 
     var grid = section.querySelector('.flow-grid');
     if (lanes.length && grid) {
-      var exec = figure(buildExecution(lanes, 'mfe-' + uid),
+      var exec = figure([buildExecution(lanes, 'mfe-' + uid), buildExecutionNarrow(lanes, 'mfen-' + uid)],
         'Steps advance together across the logic, code, and data lanes. The filters above dim the lanes you are not reading.');
       grid.parentNode.insertBefore(exec, grid);
       hideVisually(grid);

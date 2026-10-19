@@ -10,7 +10,7 @@
   <meta property="og:title" content="DQ Check Platform | Yashu Sharma">
   <meta property="og:description" content="A live browser research prototype for data profiling, readiness gating, all-dimension investigation, contribution ranking, and grounded conversational analysis.">
   <meta property="og:url" content="https://yashumani.github.io/projects/dq-check-platform.html">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yashumani.github.io/assets/social/projects-dq-check-platform.jpg"><meta property="og:image:height" content="630"><meta property="og:image:width" content="1200"><meta property="og:image" content="https://yashumani.github.io/assets/social/projects-dq-check-platform.jpg">
   <meta name="theme-color" content="#0b0d10">
   <script src="../js/theme-init.js"></script>
   <link rel="icon" href="../assets/images/avatar.jpg" type="image/jpeg">
@@ -24,7 +24,7 @@
       <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">YS</span><span>Yashu Sharma</span></a>
       <nav class="site-nav" aria-label="Primary navigation">
         <a href="../index.html#work">Work</a>
-        <a href="../index.html#capabilities">Capabilities</a>
+        <a href="../resume.html">Resume</a><a href="../index.html#capabilities">Capabilities</a>
         <a href="../blogs/">Writing</a>
         <a href="../index.html#about">About</a>
         <a href="../index.html#contact">Contact</a>
@@ -49,16 +49,16 @@
       <div><span>Reviewed</span><strong>August 13, 2026</strong></div>
     </div>
 
-    <div class="case-links" aria-label="DQ Check project links">
+    <p class="case-review-stamp">Content and source snapshot reviewed August 13, 2026 · Project metrics and maturity claims apply to this case study, not the profile as a whole.</p><div class="case-links" aria-label="DQ Check project links">
       <a href="https://yashumani.github.io/drill-down-anamoly/" target="_blank" rel="noopener">Open live prototype</a>
       <a href="https://github.com/yashumani/drill-down-anamoly" target="_blank" rel="noopener">View repository</a>
       <a href="https://github.com/yashumani/drill-down-anamoly/blob/main/docs/deep-code-review-data-quality.md" target="_blank" rel="noopener">Read technical review</a>
     </div>
 
-    <h2>Why I built it</h2>
+    <nav class="case-toc" aria-label="On this page"><span>On this page</span><ol><li><a href="#why-i-built-it"><span>01</span><span>Why I built it</span></a></li><li><a href="#what-the-platform-does"><span>02</span><span>What the platform does</span></a></li><li><a href="#architecture"><span>03</span><span>Architecture</span></a></li><li><a href="#data-quality-comes-before-ranking"><span>04</span><span>Data quality comes before ranking</span></a></li><li><a href="#investigation-model"><span>05</span><span>Investigation model</span></a></li><li><a href="#what-works-today"><span>06</span><span>What works today</span></a></li><li><a href="#what-it-does-not-claim"><span>07</span><span>What it does not claim</span></a></li><li><a href="#security-and-privacy-boundary"><span>08</span><span>Security and privacy boundary</span></a></li><li><a href="#current-limits"><span>09</span><span>Current limits</span></a></li><li><a href="#what-i-learned"><span>10</span><span>What I learned</span></a></li></ol></nav><h2 id="why-i-built-it">Why I built it</h2>
     <p>Finance and operations users rarely need another red dot. They need to know whether the comparison is valid, where the movement is concentrated, which slice should be tested next, and what the records do not support. I wanted one workspace that keeps those questions connected.</p>
 
-    <h2>What the platform does</h2>
+    <h2 id="what-the-platform-does">What the platform does</h2>
     <div class="case-grid">
       <article>
         <h3>Profiles before it ranks</h3>
@@ -78,7 +78,7 @@
       </article>
     </div>
 
-    <h2>Architecture</h2>
+    <h2 id="architecture">Architecture</h2>
     <div class="architecture-flow architecture-flow-six" role="img" aria-label="DQ Check architecture from file ingestion to quality profiling, investigation, shared state, and export">
       <div class="architecture-node"><span>01 / Input</span><strong>CSV and JSON parser</strong><small>Preserves identifiers, flattens shallow objects, enforces public-demo size limits, and records rejected rows.</small></div>
       <div class="architecture-node"><span>02 / Quality</span><strong>Dataset profiler</strong><small>Checks readiness, column behavior, missingness, duplicates, types, dates, outliers, variants, and PII-like fields.</small></div>
@@ -88,7 +88,7 @@
       <div class="architecture-node"><span>06 / Evidence</span><strong>Reports and hypotheses</strong><small>Exports the quality report and treats news or analyst context as hypotheses rather than causal proof.</small></div>
     </div>
 
-    <h2>Data quality comes before ranking</h2>
+    <h2 id="data-quality-comes-before-ranking">Data quality comes before ranking</h2>
     <p>The browser profiler covers completeness, uniqueness, validity, conformity, consistency, integrity, distribution, privacy, and readiness checks that can be supported by the uploaded file. It also makes the gaps explicit. Accuracy, reference integrity, lineage, drift, and timeliness need trusted reference data, stored history, or governed business rules; the prototype does not pretend otherwise.</p>
     <ul class="clean">
       <li>Per-column role, type, missingness, cardinality, uniqueness, top values, quartiles, outliers, and date coverage.</li>
@@ -97,7 +97,7 @@
       <li>An analysis-readiness gate before a field can participate in driver ranking.</li>
     </ul>
 
-    <h2>Investigation model</h2>
+    <h2 id="investigation-model">Investigation model</h2>
     <ol class="clean">
       <li>Exclude invalid Actual and Expected rows and show how many were removed.</li>
       <li>Calculate <code>Actual - Expected</code>; when Expected is missing, use an explicitly labeled cohort-median fallback.</li>
@@ -108,7 +108,7 @@
       <li>Repeat the full scan after every chart or chat drill.</li>
     </ol>
 
-    <h2>What works today</h2>
+    <h2 id="what-works-today">What works today</h2>
     <ul class="clean">
       <li>Clean and intentionally messy demonstration datasets.</li>
       <li>Browser upload for tabular CSV and JSON, with public-demo limits of 25 MB and 100,000 rows.</li>
@@ -119,14 +119,14 @@
       <li>Public-news context that remains separate from the numerical evidence.</li>
     </ul>
 
-    <h2>What it does not claim</h2>
+    <h2 id="what-it-does-not-claim">What it does not claim</h2>
     <div class="case-callout warning">
       <p class="mono-label">Analytical boundary</p>
       <p>The output is association and attribution, not proof of causation. A concentrated segment is a supported place to investigate. It is not evidence that the segment caused the movement.</p>
     </div>
     <p>The median fallback is not a seasonal forecast or predictive anomaly model. Additive contribution requires compatible Actual and Expected grain. Ratios and rates need numerator-and-denominator-aware attribution. External news and analyst notes are hypotheses to test against time, geography, product, channel, and unaffected comparison groups.</p>
 
-    <h2>Security and privacy boundary</h2>
+    <h2 id="security-and-privacy-boundary">Security and privacy boundary</h2>
     <ul class="clean">
       <li>Uploaded data remains in the current browser session.</li>
       <li>The default deterministic chat does not call an outside model.</li>
@@ -136,7 +136,7 @@
     </ul>
     <p>A production deployment still needs authentication, tenant isolation, a secured backend proxy, DLP controls, audit logging, secret management, and warehouse-scale execution.</p>
 
-    <h2>Current limits</h2>
+    <h2 id="current-limits">Current limits</h2>
     <ul class="clean">
       <li>Metric polarity is not yet governed; real metrics need higher-is-better or lower-is-better metadata.</li>
       <li>Accuracy and referential integrity require trusted reference data.</li>
@@ -145,7 +145,7 @@
       <li>The repository still needs a committed package lock and broader automated unit and end-to-end coverage.</li>
     </ul>
 
-    <h2>What I learned</h2>
+    <h2 id="what-i-learned">What I learned</h2>
     <p>Data quality is not a side panel attached to analysis. It changes which measures can be compared, which dimensions can be ranked, how much confidence a user should place in a result, and which next question is responsible to ask.</p>
 
     <footer class="site-footer">

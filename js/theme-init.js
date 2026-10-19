@@ -35,6 +35,7 @@
     nav.className = 'site-nav';
     nav.setAttribute('aria-label', 'Primary navigation');
     nav.appendChild(makeLink('Work', root + 'index.html#work'));
+    nav.appendChild(makeLink('Resume', root + 'resume.html'));
     nav.appendChild(makeLink('Capabilities', root + 'index.html#capabilities'));
     nav.appendChild(makeLink('Writing', root + 'blogs/'));
     nav.appendChild(makeLink('About', root + 'index.html#about'));

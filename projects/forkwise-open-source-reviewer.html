@@ -10,7 +10,7 @@
   <meta property="og:title" content="ForkWise — Open Source Reviewer | Yashu Sharma">
   <meta property="og:description" content="Commit-pinned static evidence, README claim checking, five adoption dimensions, exportable reports, and an explicitly staged hosted-runner boundary.">
   <meta property="og:url" content="https://yashumani.github.io/projects/forkwise-open-source-reviewer.html">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yashumani.github.io/assets/social/projects-forkwise-open-source-reviewer.jpg"><meta property="og:image:height" content="630"><meta property="og:image:width" content="1200"><meta property="og:image" content="https://yashumani.github.io/assets/social/projects-forkwise-open-source-reviewer.jpg">
   <meta name="theme-color" content="#0b0d10">
   <script src="../js/theme-init.js"></script>
   <link rel="icon" href="../assets/images/avatar.jpg" type="image/jpeg">
@@ -51,7 +51,7 @@
       <div><span>Reviewed</span><strong>August 31, 2026</strong></div>
     </div>
 
-    <nav class="case-links case-links-top" aria-label="ForkWise project links">
+    <p class="case-review-stamp">Content and source snapshot reviewed August 31, 2026 · Project metrics and maturity claims apply to this case study, not the profile as a whole.</p><nav class="case-links case-links-top" aria-label="ForkWise project links">
       <span class="case-links-label">Project links</span>
       <a href="https://yashumani.github.io/open-source-reviewer-app/" target="_blank" rel="noopener">Open live reviewer</a>
       <a href="https://yashumani.github.io/open-source-reviewer-app/operator.html" target="_blank" rel="noopener">Open runner console</a>
@@ -59,11 +59,11 @@
       <a href="https://github.com/yashumani/open-source-reviewer-app/blob/main/docs/ANALYZER_RULES.md" target="_blank" rel="noopener">Read analyzer rules</a>
     </nav>
 
-    <h2>Why I built it</h2>
+    <nav class="case-toc" aria-label="On this page"><span>On this page</span><ol><li><a href="#why-i-built-it"><span>01</span><span>Why I built it</span></a></li><li><a href="#what-the-decision-model-evaluates"><span>02</span><span>What the decision model evaluates</span></a></li><li><a href="#architecture-and-execution"><span>03</span><span>Architecture and execution</span></a></li><li><a href="#readme-reality-check"><span>04</span><span>README Reality Check</span></a></li><li><a href="#evidence-and-reproducibility"><span>05</span><span>Evidence and reproducibility</span></a></li><li><a href="#browser-safety-boundary"><span>06</span><span>Browser safety boundary</span></a></li><li><a href="#hosted-runner-and-production-path"><span>07</span><span>Hosted runner and production path</span></a></li><li><a href="#community-preview-and-validation"><span>08</span><span>Community preview and validation</span></a></li><li><a href="#what-works-today"><span>09</span><span>What works today</span></a></li><li><a href="#what-it-does-not-claim"><span>10</span><span>What it does not claim</span></a></li><li><a href="#what-i-learned"><span>11</span><span>What I learned</span></a></li></ol></nav><h2 id="why-i-built-it">Why I built it</h2>
     <p>Open-source evaluation often collapses into popularity, a quick README scan, or an unstructured security review. Those signals can be useful, but they do not answer whether the repository fits the intended use, how difficult it will be to operate, what the team will have to own, or how hard it will be to leave later.</p>
     <p>ForkWise makes the decision context explicit, pins the review to an exact commit, separates evidence from interpretation, and keeps unsupported claims visible rather than converting them into confidence.</p>
 
-    <h2>What the decision model evaluates</h2>
+    <h2 id="what-the-decision-model-evaluates">What the decision model evaluates</h2>
     <div class="case-grid">
       <article><h3>Fit</h3><p>Whether the repository, documentation, packaging, and stated purpose match the intended use and contribution model.</p></article>
       <article><h3>Trust</h3><p>License, repository state, security governance, dependencies, CI, credential signals, and supply-chain indicators.</p></article>
@@ -73,7 +73,7 @@
       <article><h3>Context</h3><p>The recommendation changes with the user’s purpose, deployment target, data sensitivity, team size, and external-service policy.</p></article>
     </div>
 
-    <h2>Architecture and execution</h2>
+    <h2 id="architecture-and-execution">Architecture and execution</h2>
     <section class="flow-showcase" id="flow-forkwise" aria-labelledby="flow-forkwise-title">
       <header>
         <p class="flow-kicker">Interactive system view</p>
@@ -193,7 +193,7 @@
       </div>
     </section>
 
-    <h2>README Reality Check</h2>
+    <h2 id="readme-reality-check">README Reality Check</h2>
     <p>The reviewer does not treat documentation as either true or false. It compares common claims—such as fully self-hosted, easy container deployment, production ready, privacy focused, quick setup, or low lock-in—against the inspected repository snapshot.</p>
     <ul class="clean">
       <li><strong>Verified</strong> when the claim is present and supporting evidence is observed.</li>
@@ -203,26 +203,26 @@
       <li><strong>Not claimed</strong> when the primary README does not make the claim.</li>
     </ul>
 
-    <h2>Evidence and reproducibility</h2>
+    <h2 id="evidence-and-reproducibility">Evidence and reproducibility</h2>
     <p>A report records the repository owner and name, default branch, exact commit SHA and URL, analyzer version, report schema version, generation time, normalized user context, evidence identifiers, and evidence URLs. Findings reference evidence rather than appearing as unsupported prose.</p>
     <p>Coverage is based on independent evidence families, not popularity. Large or truncated trees and a small number of readable artifacts cap the confidence rather than being silently ignored.</p>
 
-    <h2>Browser safety boundary</h2>
+    <h2 id="browser-safety-boundary">Browser safety boundary</h2>
     <div class="case-callout warning">
       <p class="mono-label">Static-only inspection</p>
       <p>The public reviewer does not install packages, run tests, execute lifecycle scripts, start containers, execute workflows, render repository HTML, or run arbitrary application code.</p>
     </div>
     <p>Repository text is rendered as text, credential-like values are redacted, exports are validated again before serialization, and the review is limited to public <code>github.com</code> repositories.</p>
 
-    <h2>Hosted runner and production path</h2>
+    <h2 id="hosted-runner-and-production-path">Hosted runner and production path</h2>
     <p>The repository also contains a request-bound Node runner reference, asynchronous job contracts, a file-backed local store, PostgreSQL migration and lease semantics, a hardened container contract, a browser runner client, and an operator console.</p>
     <p>That work is intentionally not represented as the normal production path. The hosted service can accept a job, but the deployed lifecycle still leaves accepted jobs queued. Issue #3 tracks the request-bound deployment; issue #4 blocks public hosted-mode activation until a real repository progresses through queued, running, and completed without duplicate execution.</p>
 
-    <h2>Community preview and validation</h2>
+    <h2 id="community-preview-and-validation">Community preview and validation</h2>
     <p>Version 0.9.0 adds Apache-2.0 licensing, contributor governance, security and privacy policies, structured issue forms, DCO sign-off, CODEOWNERS, a pull-request template, maintainer guidance, and a public contribution backlog.</p>
     <p>The recorded release evidence reports 41 JavaScript files passing syntax checks, four API documents and five paths passing contract validation, six workflows and 19 external actions passing immutable-reference checks, 23 community-readiness files passing validation, and 82 automated tests passing with zero failures. Separate main-branch gates covered quality, runner contracts and hosted health, database semantics, the hardened container, and GitHub Pages deployment.</p>
 
-    <h2>What works today</h2>
+    <h2 id="what-works-today">What works today</h2>
     <ul class="clean">
       <li>Live GitHub Pages reviewer for public repositories.</li>
       <li>GitHub-native responsive workspace and Actions-style progress experience.</li>
@@ -234,7 +234,7 @@
       <li>Public community workflow for false positives, false negatives, analyzer rules, documentation, accessibility, fixtures, and focused code contributions.</li>
     </ul>
 
-    <h2>What it does not claim</h2>
+    <h2 id="what-it-does-not-claim">What it does not claim</h2>
     <ul class="clean">
       <li>Static indicators do not prove runtime behavior, performance, scalability, exploitability, legal compliance, or production fitness.</li>
       <li>The reviewer is decision support, not a security certification or legal opinion.</li>
@@ -244,7 +244,7 @@
       <li>Authentication, durable production workers, operational alerts, retention controls, backup and restore, and production release governance remain future work.</li>
     </ul>
 
-    <h2>What I learned</h2>
+    <h2 id="what-i-learned">What I learned</h2>
     <p>A useful open-source review is not a universal score. It is a traceable decision made against a particular use case and operating constraint. The most important design choice was preserving the difference between evidence, a rule-based interpretation, and a recommendation that still belongs to the team making the adoption decision.</p>
 
     <footer class="site-footer">

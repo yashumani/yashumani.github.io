@@ -47,6 +47,15 @@
     var groups = Array.prototype.slice.call(figure.querySelectorAll('[data-step]'));
     if (!groups.length) return;
     figure.setAttribute('data-mechanism-ready', 'true');
+    var scroller = figure.querySelector('.mechanism-scroller');
+    if (scroller) {
+      var syncScrollEnd = function () {
+        scroller.classList.toggle('is-scrolled-end', scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 4);
+      };
+      scroller.addEventListener('scroll', syncScrollEnd, { passive: true });
+      window.addEventListener('resize', syncScrollEnd, { passive: true });
+      syncScrollEnd();
+    }
     var stages = stagesFor(figure, groups);
     var count = stages.length;
     var controls = controlsFor(figure, count);

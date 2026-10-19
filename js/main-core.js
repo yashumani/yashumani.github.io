@@ -146,6 +146,19 @@
       headings[0].parentNode.insertBefore(nav, headings[0]);
     }
 
+    var toc = main.querySelector('.case-toc');
+    if (toc && 'MutationObserver' in window) {
+      var syncToc = function () {
+        headings.forEach(function (heading) {
+          var link = toc.querySelector('a[href="#' + heading.id + '"] span:last-child');
+          var title = heading.querySelector('.case-section-title');
+          if (link && title && link.textContent !== title.textContent) link.textContent = title.textContent;
+        });
+      };
+      new MutationObserver(syncToc).observe(main, { subtree: true, characterData: true, childList: true });
+      syncToc();
+    }
+
     if (window.location.pathname.indexOf('/projects/') !== -1 && !main.querySelector('.case-review-stamp')) {
       var stamp = document.createElement('p');
       stamp.className = 'case-review-stamp';

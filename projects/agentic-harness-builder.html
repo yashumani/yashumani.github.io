@@ -10,7 +10,7 @@
   <meta property="og:title" content="HarnessLab — Agentic Harness Builder | Yashu Sharma">
   <meta property="og:description" content="A live no-build React command center with deterministic harness planning, a provider-neutral gateway, immutable browser versions, and one bounded temporary architecture critic.">
   <meta property="og:url" content="https://yashumani.github.io/projects/agentic-harness-builder.html">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yashumani.github.io/assets/social/projects-agentic-harness-builder.jpg"><meta property="og:image:height" content="630"><meta property="og:image:width" content="1200"><meta property="og:image" content="https://yashumani.github.io/assets/social/projects-agentic-harness-builder.jpg">
   <meta name="theme-color" content="#0b0d10">
   <script src="../js/theme-init.js"></script>
   <link rel="icon" href="../assets/images/avatar.jpg" type="image/jpeg">
@@ -25,7 +25,7 @@
       <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">YS</span><span>Yashu Sharma</span></a>
       <nav class="site-nav" aria-label="Primary navigation">
         <a href="../index.html#work">Work</a>
-        <a href="../index.html#capabilities">Capabilities</a>
+        <a href="../resume.html">Resume</a><a href="../index.html#capabilities">Capabilities</a>
         <a href="../blogs/">Writing</a>
         <a href="../index.html#about">About</a>
         <a href="../index.html#contact">Contact</a>
@@ -50,17 +50,17 @@
       <div><span>Reviewed</span><strong>August 21, 2026</strong></div>
     </div>
 
-    <div class="case-links" aria-label="HarnessLab project links">
+    <p class="case-review-stamp">Content and source snapshot reviewed August 21, 2026 · Project metrics and maturity claims apply to this case study, not the profile as a whole.</p><div class="case-links" aria-label="HarnessLab project links">
       <a href="https://yashumani.github.io/harnesslab/" target="_blank" rel="noopener">Open live application</a>
       <a href="https://github.com/yashumani/harnesslab" target="_blank" rel="noopener">View repository</a>
       <a href="https://github.com/yashumani/harnesslab/blob/main/docs/product/PRD.md" target="_blank" rel="noopener">Read product requirements</a>
     </div>
 
-    <h2>Why I built it</h2>
+    <nav class="case-toc" aria-label="On this page"><span>On this page</span><ol><li><a href="#why-i-built-it"><span>01</span><span>Why I built it</span></a></li><li><a href="#what-works-today"><span>02</span><span>What works today</span></a></li><li><a href="#the-harness-is-the-durable-layer"><span>03</span><span>The harness is the durable layer</span></a></li><li><a href="#the-temporary-architecture-critic"><span>04</span><span>The temporary architecture critic</span></a></li><li><a href="#provider-and-credential-boundary"><span>05</span><span>Provider and credential boundary</span></a></li><li><a href="#artifacts-trace-and-workspace-state"><span>06</span><span>Artifacts, trace, and workspace state</span></a></li><li><a href="#what-the-current-release-does-not-do"><span>07</span><span>What the current release does not do</span></a></li><li><a href="#roadmap-not-current-state-claims"><span>08</span><span>Roadmap, not current-state claims</span></a></li><li><a href="#what-i-learned"><span>09</span><span>What I learned</span></a></li></ol></nav><h2 id="why-i-built-it">Why I built it</h2>
     <p>Agent demonstrations often begin with a model, a prompt, and a collection of tools. The harder questions arrive later: What context does the agent receive? Which actions are allowed? Which actions require approval? What state survives? What happens when a provider fails? Which artifact proves the work was completed? HarnessLab starts with those questions.</p>
     <p>The central idea is simple: an individual agent can be replaced, but the harness should preserve the architecture, permissions, limits, evidence, and evaluation rules around it.</p>
 
-    <h2>What works today</h2>
+    <h2 id="what-works-today">What works today</h2>
     <div class="case-grid">
       <article>
         <h3>Requirement-to-architecture planning</h3>
@@ -80,7 +80,7 @@
       </article>
     </div>
 
-    <h2>The harness is the durable layer</h2>
+    <h2 id="the-harness-is-the-durable-layer">The harness is the durable layer</h2>
     <p>HarnessLab keeps the model-facing work inside a larger system contract. A generated plan is not complete until the platform can show the role of each component, the context boundary, allowed and denied actions, required approvals, expected artifacts, evaluation criteria, and failure behavior.</p>
     <ul class="clean">
       <li>Requirements remain attached to the resulting architecture.</li>
@@ -90,7 +90,7 @@
       <li>Trace and evaluation are part of the initial design rather than later observability additions.</li>
     </ul>
 
-    <h2>The temporary architecture critic</h2>
+    <h2 id="the-temporary-architecture-critic">The temporary architecture critic</h2>
     <p>The critic is the first temporary subagent HarnessLab actually executes. Its job is intentionally narrow: review one already validated harness plan and return one structured <code>TemporaryAgentReview</code>.</p>
     <div class="case-callout">
       <p class="mono-label">Fixed worker contract</p>
@@ -99,7 +99,7 @@
     <p>A finding is applied only when it passes the typed schema, has medium or high severity, and carries confidence of at least 0.70. Lower-confidence or lower-severity findings remain in the retained review artifact, but they do not change the harness.</p>
     <p>The deterministic merge may add an unresolved question, a critic note, an evaluation dimension, trace evidence, and the review artifact. It cannot weaken permissions, denied actions, approval requirements, stages, protocol decisions, planned-agent contracts, existing constraints, artifact retention, or traceability.</p>
 
-    <h2>Provider and credential boundary</h2>
+    <h2 id="provider-and-credential-boundary">Provider and credential boundary</h2>
     <p>The browser does not accept provider keys and cannot select a provider or model for the critic request. Provider configuration stays in the separately operated gateway.</p>
     <ul class="clean">
       <li><strong>Browser deterministic:</strong> no account, model download, gateway, or paid service is required.</li>
@@ -110,7 +110,7 @@
     </ul>
     <p>The public GitHub Pages site hosts the browser application. Actual model-backed analysis and critic execution require a separately running gateway.</p>
 
-    <h2>Artifacts, trace, and workspace state</h2>
+    <h2 id="artifacts-trace-and-workspace-state">Artifacts, trace, and workspace state</h2>
     <p>The result contract is designed to make the plan inspectable and portable. The browser workspace saves projects as immutable versions so a prior architecture can be restored without silently overwriting its history.</p>
     <ul class="clean">
       <li>The original requirement is retained with each saved harness result.</li>
@@ -120,14 +120,14 @@
       <li>Browser storage is local to the current profile. It is not encrypted cloud storage or cross-device synchronization.</li>
     </ul>
 
-    <h2>What the current release does not do</h2>
+    <h2 id="what-the-current-release-does-not-do">What the current release does not do</h2>
     <div class="case-callout warning">
       <p class="mono-label">Execution boundary</p>
       <p>The current release does not execute MCP tools, A2A peers, arbitrary code, commands, files, databases, external writes, deployments, purchases, or production changes.</p>
     </div>
     <p>It also does not provide unrestricted autonomous operation, automatic paid-model use, authenticated cloud projects, tenant isolation, encrypted secret storage, or a general adaptive swarm. The current worker is one architecture critic with a fixed task and fixed limits.</p>
 
-    <h2>Roadmap, not current-state claims</h2>
+    <h2 id="roadmap-not-current-state-claims">Roadmap, not current-state claims</h2>
     <p>The product requirements describe a broader platform, but those items remain future work until implementation and test evidence exists.</p>
     <ul class="clean">
       <li>Multiple dependency-aware temporary workers and an evaluator or judge.</li>
@@ -138,7 +138,7 @@
       <li>Implementation-scaffold export beyond the current portable harness JSON.</li>
     </ul>
 
-    <h2>What I learned</h2>
+    <h2 id="what-i-learned">What I learned</h2>
     <p>Agency should be earned by the requirement, not added because the technology is available. The safest design is often a deterministic workflow with one narrow model-assisted seam. When a temporary agent is useful, its value comes from bounded context, explicit permissions, a typed artifact, and a deterministic gate that decides what survives.</p>
 
     <footer class="site-footer">

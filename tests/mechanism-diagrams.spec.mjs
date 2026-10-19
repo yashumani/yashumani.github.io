@@ -63,12 +63,81 @@ for (const [slug, hasArchitectureFigure] of showcaseRoutes) {
     const generated = showcase.locator('.mechanism-figure.flow-mechanism');
     await expect(generated).toHaveCount(hasArchitectureFigure ? 2 : 1);
     const execution = generated.last();
-    await expect(execution.locator('.mf-row')).toHaveCount(3);
+    await expect(execution.locator('.mf-row')).toHaveCount(6);
     await execution.scrollIntoViewIfNeeded();
     await execution.getByRole('button', { name: 'Next', exact: true }).click();
     await expect(execution).toHaveClass(/is-animated/);
     await expect(execution.locator('.mechanism-stage')).toContainText('Logic:');
     await showcase.locator('[data-flow-filter="code"]').click();
-    await expect(execution.locator('.mf-row-off')).toHaveCount(2);
+    await expect(execution.locator('.mf-row-off')).toHaveCount(4);
   });
 }
+
+test('generated diagrams switch to the stacked drawing on narrow screens', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/projects/mangrok-recipe-vault.html', { waitUntil: 'domcontentloaded' });
+  const figure = page.locator('.flow-showcase .mechanism-figure.flow-mechanism').first();
+  await expect(figure.locator('.mf-narrow')).toBeVisible({ timeout: 10_000 });
+  await expect(figure.locator('.mf-wide')).toBeHidden();
+  const overflow = await figure.locator('.mechanism-scroller').evaluate(el => el.scrollWidth - el.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(1);
+});
+
+const publicPages = ['/', '/resume.html', '/professional-profile.html', '/blogs/',
+  ...['agentic-harness-builder', 'agentic-knowledge-runtime', 'dq-check-platform', 'forkwise-open-source-reviewer', 'governed-ai-brain', 'mangrok-recipe-vault', 'mlops-solution-accelerator', 'my-seventh-meal', 'prefrontal-context-layer', 'thread-conversational-intelligence', 'where-it-happened'].map(s => `/projects/${s}.html`),
+  ...['technical-interviews-in-the-ai-assisted-era', 'metric-contracts-for-decision-grade-analytics', 'from-variance-to-decision', 'ai-proposes-deterministic-systems-decide', 'ai-powered-vs-ai-generated', 'neurodivergent-ai-architect'].map(s => `/blogs/${s}.html`)];
+
+test('every public page ships a resolvable share image and large card', async ({ request }) => {
+  for (const route of publicPages) {
+    const html = await (await request.get(route)).text();
+    const image = (html.match(/<meta property="og:image" content="https:\/\/yashumani\.github\.io\/([^"]+)"/) || [])[1];
+    expect(image, `${route} og:image`).toBeTruthy();
+    expect(html, `${route} twitter card`).toContain('<meta name="twitter:card" content="summary_large_image">');
+    expect((await request.get('/' + image)).status(), `${route} image`).toBe(200);
+  }
+});
+
+test('case-study chrome is in the static HTML, not inserted after paint', async ({ request }) => {
+  for (const route of publicPages.filter(r => r.startsWith('/projects/'))) {
+    const html = await (await request.get(route)).text();
+    expect(html, `${route} toc`).toContain('<nav class="case-toc"');
+    expect(html, `${route} stamp`).toContain('<p class="case-review-stamp">');
+    expect(html, `${route} header`).toContain('class="site-header"');
+    expect(html, `${route} resume link`).toContain('resume.html">Resume</a>');
+  }
+});
+
+test('homepage hero draws the decorative system field with the decision chain', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const canvas = page.locator('.hero > canvas.system-field-canvas');
+  await expect(canvas).toHaveCount(1, { timeout: 10_000 });
+  await expect(canvas).toHaveAttribute('aria-hidden', 'true');
+  await expect.poll(() => page.evaluate(() => window.SystemField.fields[0].slots && window.SystemField.fields[0].slots.length)).toBe(5);
+  const box = await canvas.boundingBox();
+  const grid = await page.locator('.hero-grid').boundingBox();
+  expect(Math.abs(box.height - grid.height)).toBeLessThan(2);
+  await expect(page.locator('.section-contact > canvas.system-field-canvas')).toHaveCount(1);
+});
+
+test('system field skips the chain on phones and on case studies uses a page band', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.hero > canvas.system-field-canvas')).toHaveCount(1, { timeout: 10_000 });
+  expect(await page.evaluate(() => window.SystemField.fields[0].slots)).toBeNull();
+  await page.goto('/projects/thread-conversational-intelligence.html', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.page-field canvas')).toHaveCount(1, { timeout: 10_000 });
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+});
+
+test('system field stays still under reduced motion', async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
+  const page = await context.newPage();
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.hero > canvas.system-field-canvas')).toHaveCount(1, { timeout: 10_000 });
+  const snap = () => page.evaluate(() => window.SystemField.fields[0].nodes.slice(0, 5).map(n => [Math.round(n.x), Math.round(n.y)]).join(';'));
+  const first = await snap();
+  await page.waitForTimeout(1200);
+  expect(await snap()).toBe(first);
+  await context.close();
+});

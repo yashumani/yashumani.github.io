@@ -58,6 +58,17 @@ npm run check
 
 Pull requests and pushes to `main` run the same checks in GitHub Actions. The browser job tests desktop and mobile Chromium and uploads full-page screenshots plus the Playwright report as a short-lived workflow artifact.
 
+## Regenerating static page chrome and share cards
+
+Two maintenance scripts write generated output into the committed HTML. Run them after changing page titles, section headings, or the copy in `js/flow-content-sync.js`, then commit the result.
+
+```bash
+npm run bake:chrome    # writes each case study's contents list, review stamp, heading ids, and live copy into the static HTML
+npm run build:social   # renders assets/social/*.jpg (1200x630) and sets og:image / twitter:image on every public page
+```
+
+`bake:chrome` keeps first paint identical to the scripted page, which prevents layout shift and lets crawlers and no-JS visitors read the current copy. Wording it replaces is archived in `docs/superseded-case-study-copy.md`.
+
 ## Structure
 
 ```text
@@ -75,6 +86,7 @@ css/case.css                       Case-study and writing layouts
 css/resume.css                     Resume timeline, capability, project, and print layouts
 css/presentation.css               Full-screen, mobile, and print presentation layouts
 css/flow-diagrams.css              Shared animated architecture and execution visuals
+css/mechanism.css                  Stepped inline-SVG mechanism diagrams (wide and stacked mobile drawings)
 css/advanced-exploration.css       G6/ECharts explorer, fallback, fullscreen, and print layouts
 css/media.css                      Responsive and print behavior
 css/fixes.css                      Compatibility corrections loaded last
@@ -88,10 +100,16 @@ js/portfolio-sources*.js           Project, paper, and visualization source attr
 js/advanced-exploration.js         Lazy G6/ECharts runtime and project-specific exploration models
 js/flow-diagrams.js                Shared project architecture and execution diagrams
 js/harnesslab-flow.js              HarnessLab-specific architecture and execution view
+js/mechanism-diagram.js            Shared stepper for every mechanism diagram (play, step, progress, reduced motion)
+js/flow-mechanism.js               Redraws each flow showcase as stepped mechanism diagrams
+js/system-field.js                 Decorative live node-field background and homepage decision chain
 scripts/validate-site.mjs          Dependency-free static validation
+scripts/bake-case-chrome.mjs       Writes contents lists, review stamps, and live copy into static case-study HTML
+scripts/build-social-cards.mjs     Renders share cards and wires og:image metadata
+docs/superseded-case-study-copy.md Archive of case-study wording replaced by the live copy
 playwright.config.mjs              Desktop/mobile browser-test configuration
 tests/                             Interaction, content, layout, route, and screenshot checks
-assets/                            Profile image and architecture diagrams
+assets/                            Profile image, architecture diagrams, and social share cards
 ```
 
 ## Implementation principles
@@ -108,4 +126,5 @@ assets/                            Profile image and architecture diagrams
 - Project claims are tied to repositories, specifications, standards, or other named sources where applicable.
 - Existing project and article URLs remain in place.
 - Legacy homepage anchors route visitors to the nearest replacement section.
+- Motion never carries meaning on its own: diagrams and backgrounds are fully legible at rest, pause off-screen and in hidden tabs, and become still frames under reduced motion. Decorative canvases are hidden from assistive technology.
 - Automated checks fail on broken internal references, missing metadata, duplicate IDs, document-level mobile overflow, missing source attribution, missing resume/presentation routes, advanced-explorer regressions, and interaction failures.

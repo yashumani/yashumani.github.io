@@ -666,3 +666,48 @@ ol {
   transform: translateY(-50%);
 }
 
+
+/* Live system field (js/system-field.js): decorative canvas behind hero,
+   contact, and case-study page heads. Content stays above it. */
+.has-system-field {
+  position: relative;
+  isolation: isolate;
+}
+.has-system-field > :not(.system-field-canvas) {
+  position: relative;
+  z-index: 1;
+}
+.system-field-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent);
+}
+.page-field {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 0;
+  height: 560px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.page-field .system-field-canvas {
+  height: 100%;
+  -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent);
+  mask-image: linear-gradient(to bottom, #000 35%, transparent);
+}
+main.case-study-wrap {
+  position: relative;
+  z-index: 1;
+}
+@media print {
+  .system-field-canvas,
+  .page-field { display: none !important; }
+}
