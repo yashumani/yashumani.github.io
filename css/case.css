@@ -317,15 +317,30 @@
 
 .sequence {
   max-width: none !important;
-  margin: 14px 0;
-  padding: 16px 18px;
+  margin: 10px 0;
+  padding: 14px 18px;
   overflow-x: auto;
-  border-left: 4px solid var(--accent);
-  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
   color: var(--text-soft);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1.55;
+  font-family: var(--font-text);
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.sequence strong {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.case-study-wrap .proof-grid {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+.case-closing {
+  margin-top: 48px;
 }
 
 .diagram,
