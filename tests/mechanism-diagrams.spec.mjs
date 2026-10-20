@@ -20,7 +20,7 @@ for (const { route, stages } of diagrams) {
     await controls.getByRole('button', { name: 'Next', exact: true }).click();
     await expect(figure).toHaveClass(/is-animated/);
     await expect(figure.locator('.mechanism-stage')).toContainText(`/${stages} · `);
-    await expect(figure.locator('.is-current').first()).toBeVisible();
+    await expect(figure.locator('.is-current:visible').first()).toBeVisible();
   });
 
   test(`${route} mechanism diagram is fully legible without JavaScript`, async ({ browser }) => {
@@ -140,4 +140,36 @@ test('system field stays still under reduced motion', async ({ browser }) => {
   await page.waitForTimeout(1200);
   expect(await snap()).toBe(first);
   await context.close();
+});
+
+test('sources and attribution sit after every case-study section', async ({ page }) => {
+  for (const slug of ['agentic-knowledge-runtime', 'mlops-solution-accelerator', 'mangrok-recipe-vault', 'thread-conversational-intelligence']) {
+    await page.goto(`/projects/${slug}.html`, { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('main > .source-attribution-section')).toHaveCount(1, { timeout: 10_000 });
+    const order = await page.evaluate(() => {
+      const kids = [...document.querySelector('main').children];
+      const lastH2 = kids.map((k, i) => (k.tagName === 'H2' ? i : -1)).filter(i => i >= 0).pop();
+      return { sources: kids.findIndex(k => k.matches('.source-attribution-section')), lastH2 };
+    });
+    expect(order.sources, slug).toBeGreaterThan(order.lastH2);
+  }
+});
+
+test('hand-drawn diagrams swap to their stacked drawing on phones', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const slug of ['prefrontal-context-layer', 'agentic-knowledge-runtime', 'mlops-solution-accelerator']) {
+    await page.goto(`/projects/${slug}.html`, { waitUntil: 'domcontentloaded' });
+    const figure = page.locator('.mechanism-figure:not(.flow-mechanism)');
+    await expect(figure.locator('svg.mf-narrow')).toBeVisible();
+    await expect(figure.locator('svg.mf-wide')).toBeHidden();
+    const wideSteps = await figure.locator('svg.mf-wide .m-node[data-step]').evaluateAll(n => [...new Set(n.map(x => x.dataset.step))].length);
+    const narrowSteps = await figure.locator('svg.mf-narrow .m-node[data-step]').count();
+    expect(narrowSteps, slug).toBe(wideSteps);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  }
+});
+
+test('Inter is self-hosted and actually renders', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await expect.poll(() => page.evaluate(() => [...document.fonts].some(f => f.family.replace(/"/g, '') === 'Inter' && f.status === 'loaded'))).toBe(true);
 });

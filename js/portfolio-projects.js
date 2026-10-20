@@ -42,10 +42,13 @@
     var sources = (window.PORTFOLIO_PROJECT_SOURCES || {})[slug] || [];
     moveProjectActions(main);
     if (sources.length && !main.querySelector('.source-attribution-section')) {
-      var tail = Array.prototype.find.call(main.children, function (node) {
-        return node.tagName === 'FOOTER' || node.tagName === 'SCRIPT';
-      });
-      main.insertBefore(api.buildSourceSection(sources), tail || null);
+      // Insert before the trailing run of footer/script nodes only; scripts placed
+      // earlier in <main> (e.g. the static flow renderer) must not pull it up.
+      var tail = null;
+      for (var node = main.lastElementChild; node && (node.tagName === 'FOOTER' || node.tagName === 'SCRIPT' || node.tagName === 'HR' || node.classList.contains('case-closing')); node = node.previousElementSibling) {
+        tail = node;
+      }
+      main.insertBefore(api.buildSourceSection(sources), tail);
     }
 
     var stamp = main.querySelector('.case-review-stamp');

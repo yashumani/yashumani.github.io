@@ -60,11 +60,12 @@ Pull requests and pushes to `main` run the same checks in GitHub Actions. The br
 
 ## Regenerating static page chrome and share cards
 
-Two maintenance scripts write generated output into the committed HTML. Run them after changing page titles, section headings, or the copy in `js/flow-content-sync.js`, then commit the result.
+Two maintenance scripts write generated output into the committed HTML. Run them after changing page titles, section headings, hand-drawn diagrams, or the copy in `js/flow-content-sync.js`, then commit the result.
 
 ```bash
 npm run bake:chrome    # writes each case study's contents list, review stamp, heading ids, and live copy into the static HTML
 npm run build:social   # renders assets/social/*.jpg (1200x630) and sets og:image / twitter:image on every public page
+npm run build:narrow   # regenerates the stacked phone drawing of each hand-drawn mechanism diagram
 ```
 
 `bake:chrome` keeps first paint identical to the scripted page, which prevents layout shift and lets crawlers and no-JS visitors read the current copy. Wording it replaces is archived in `docs/superseded-case-study-copy.md`.
@@ -106,10 +107,11 @@ js/system-field.js                 Decorative live node-field background and hom
 scripts/validate-site.mjs          Dependency-free static validation
 scripts/bake-case-chrome.mjs       Writes contents lists, review stamps, and live copy into static case-study HTML
 scripts/build-social-cards.mjs     Renders share cards and wires og:image metadata
+scripts/build-narrow-mechanisms.mjs Generates phone-width drawings for hand-drawn mechanism diagrams
 docs/superseded-case-study-copy.md Archive of case-study wording replaced by the live copy
 playwright.config.mjs              Desktop/mobile browser-test configuration
 tests/                             Interaction, content, layout, route, and screenshot checks
-assets/                            Profile image, architecture diagrams, and social share cards
+assets/                            Profile image, architecture diagrams, social share cards, and self-hosted Inter (assets/fonts, SIL OFL)
 ```
 
 ## Implementation principles

@@ -189,22 +189,23 @@
 @media (max-width: 700px) {
   .mechanism-figure .mechanism-svg.mf-wide { display: none; }
   .mechanism-figure .mechanism-svg.mf-narrow { display: block; min-width: 0; }
+  .mechanism-figure:has(.mf-narrow) .mechanism-scroller { overflow: visible; }
   .mechanism-figure.flow-mechanism .mechanism-scroller { overflow: visible; }
 }
 
 /* Hand-drawn diagrams keep their wide drawing; make the sideways scroll obvious. */
 @media (max-width: 700px) {
-  .mechanism-figure:not(.flow-mechanism) .mechanism-scroller {
+  .mechanism-figure:not(.flow-mechanism):not(:has(.mf-narrow)) .mechanism-scroller {
     position: relative;
     scroll-snap-type: x proximity;
     -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
     mask-image: linear-gradient(90deg, #000 85%, transparent);
   }
-  .mechanism-figure:not(.flow-mechanism) .mechanism-scroller.is-scrolled-end {
+  .mechanism-figure:not(.flow-mechanism):not(:has(.mf-narrow)) .mechanism-scroller.is-scrolled-end {
     -webkit-mask-image: none;
     mask-image: none;
   }
-  .mechanism-figure:not(.flow-mechanism)::before {
+  .mechanism-figure:not(.flow-mechanism):not(:has(.mf-narrow))::before {
     content: "Swipe to explore →";
     display: block;
     padding: 0 1rem 0.5rem;
