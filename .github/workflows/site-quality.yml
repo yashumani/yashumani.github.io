@@ -12,7 +12,9 @@ permissions:
 jobs:
   quality:
     name: Static, responsive, and interaction checks
-    runs-on: ubuntu-latest
+    # ubuntu-latest moved to Ubuntu 26.04 (Oct 19 to Nov 19, 2026), where Playwright 1.56.1
+    # has no Chromium build. Stay on 24.04 until @playwright/test is upgraded.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
 
     steps:
