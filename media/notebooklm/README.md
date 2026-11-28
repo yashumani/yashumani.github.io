@@ -9,7 +9,7 @@ Use NotebookLM to create polished visual assets for each project page:
 - a narrated Video Overview for the website
 - a short vertical Video Overview for LinkedIn-style sharing, where available
 - a one-page infographic for LinkedIn / portfolio screenshots
-- optionally, a slide deck for presentations or EB1-A evidence packaging
+- optionally, a slide deck for presentations
 
 ## Recommended workflow
 
@@ -35,7 +35,7 @@ Use NotebookLM to create polished visual assets for each project page:
 
 ## Public-safety rule
 
-Only use material already safe for the public portfolio. Do not upload private EB1-A petition drafts, confidential employer material, internal screenshots, proprietary datasets, or private repository contents unless they have been sanitized.
+Only use material already safe for the public portfolio. Do not upload private personal or legal drafts, confidential employer material, internal screenshots, proprietary datasets, or private repository contents unless they have been sanitized.
 
 ## Quality bar
 

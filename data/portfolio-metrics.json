@@ -103,7 +103,7 @@
         "name": "Wedding-countdown",
         "role": "off_domain_public_project",
         "publish_decision": "deemphasize",
-        "notes": "Off-domain for EB-1A AI architecture positioning."
+        "notes": "Off-domain for the portfolio AI architecture positioning."
       },
       {
         "name": "pavbhaji",
@@ -142,13 +142,8 @@
         "role": "private_browser_automation_experiment",
         "publish_decision": "hold_experimental",
         "notes": "Localhost Playwright experiment with bounded safety rules. Lint and 3 tests pass, but live response extraction, documentation drift, and diagnostic-file hygiene remain unresolved."
-      },
-      {
-        "name": "private-petition-workspace",
-        "role": "private_petition_workspace",
-        "publish_decision": "do_not_promote_as_portfolio_project",
-        "notes": "Use for petition planning and documentation, not as public technical proof."
       }
+
     ]
   },
   "projects": {

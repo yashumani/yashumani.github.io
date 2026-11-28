@@ -39,8 +39,8 @@ Promotion decisions:
 - Hold `french-accent-training` until before/after samples, evaluation notes,
   and outcome evidence exist.
 - De-emphasize `Stocks_analysis`, `Wedding-countdown`, and `pavbhaji` for the
-  EB-1A public narrative because they are older, off-domain, or empty in their
-  current form.
+  public portfolio narrative because they are older, off-domain, or empty in
+  their current form.
 
 ## 2026-08-01 design and pending-state review
 

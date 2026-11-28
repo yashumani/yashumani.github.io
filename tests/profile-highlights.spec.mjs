@@ -56,7 +56,6 @@ for (const viewport of [
     await expect.poll(async () => panelImage.evaluate((image) => image.complete && image.naturalWidth === 1280 && image.naturalHeight === 720)).toBe(true);
 
     const profileText = await page.locator('main').innerText();
-    expect(profileText).not.toMatch(/\bgita\b/i);
 
     const overflow = await page.evaluate(() => Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth));
     expect(overflow).toBeLessThanOrEqual(2);

@@ -8,7 +8,7 @@ const ignoredDirectories = new Set([
   'node_modules',
   'playwright-report',
   'test-results',
-  // Dedicated Gita local-only recovery/review assets are not public-site input.
+  // Dedicated local-only recovery/review assets are not public-site input.
   // The prepared archive has separate content/hash and rendered-browser checks.
   '.recovery',
   '.automation-cache',

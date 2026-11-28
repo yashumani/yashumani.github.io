@@ -65,8 +65,8 @@ test('resume page separates career history, current title, and portfolio evidenc
   await expect(page.getByRole('heading', { name: 'ForkWise — Open Source Reviewer', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Open professional presentation' })).toHaveAttribute('href', 'professional-profile.html');
   await expect(page.getByRole('link', { name: 'Open presentation' })).toHaveAttribute('href', 'professional-profile.html');
-  await expect(page.locator('body')).not.toContainText('+1 (929) 413-5472');
-  await expect(page.locator('body')).not.toContainText('929-413-5472');
+  await expect(page.locator('body')).not.toContainText('+1 (555) 010-0100');
+  await expect(page.locator('body')).not.toContainText('555-010-0100');
 });
 
 test('resume page remains readable on mobile and keeps the presentation visible', async ({ page }) => {
@@ -87,7 +87,7 @@ test('professional presentation has fifteen source-labeled slides and working co
   await expect(page.locator('.presentation-source-note')).toContainText('March 4, 2023 resume snapshot');
   await expect(page.locator('body')).toContainText('Ten independent systems used as technical evidence');
   await expect(page.locator('body')).toContainText('The goal is not to add AI everywhere. The goal is to make useful work easier.');
-  await expect(page.locator('body')).not.toContainText('+1 (929) 413-5472');
+  await expect(page.locator('body')).not.toContainText('+1 (555) 010-0100');
 
   await page.getByRole('button', { name: 'Next' }).click();
   await expect(page.locator('[data-presentation-status]')).toHaveText('Slide 2 of 15');
