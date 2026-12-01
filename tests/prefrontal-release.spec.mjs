@@ -1,54 +1,18 @@
 import { test, expect } from '@playwright/test';
 
-test('Prefrontal homepage path withholds stale context until publication', async ({ page }) => {
-  await page.goto('/');
-  await page.getByRole('link', { name: 'Explore the Taxonomy walkthrough' }).click();
-  await page.getByRole('link', { name: 'Replay the original source-correction case' }).click();
-  await expect(page).toHaveURL(/prefrontal-context-layer\.html#system2-release$/);
-  const demo = page.locator('[data-pf]');
-  const value = demo.locator('[data-pf-value]');
-  await expect(value).toHaveText('$3,300');
-  await demo.getByRole('button', { name: 'Detect a change' }).click();
-  await expect(value).toHaveText('Withheld');
-  await demo.getByRole('button', { name: 'Prepare records' }).click();
-  await expect(value).toHaveText('Withheld');
-  await demo.getByRole('button', { name: 'Review exact versions' }).click();
-  await expect(value).toHaveText('Withheld');
-  await expect(demo.getByText('Approved · still blocked')).toBeVisible();
-  await demo.getByRole('button', { name: 'Publish correction' }).click();
-  await expect(value).toHaveText('$3,400');
-  await demo.getByRole('button', { name: 'Next' }).click();
-  await expect(demo.getByText('Three consumers agree')).toBeVisible();
+test('Prefrontal has two visuals, a six-layer desktop and mobile architecture, and scoped measured timings', async ({ page }) => {
+  await page.goto('/projects/prefrontal-context-layer.html');
+  await expect(page.locator('main figure')).toHaveCount(2);
+  const detailed = page.locator('figure.mechanism-figure');
+  await expect(detailed.locator('.mf-wide .pf-six-stack .m-row')).toHaveText(
+    ['Data', 'Metric', 'Taxonomy', 'Ontology', 'Interpretation', 'Consumption']);
+  await expect(detailed.locator('.mf-narrow [data-step="4"].m-node')).toContainText('Taxonomy');
+  await expect(detailed.locator('.mf-narrow [data-step="4"].m-node')).toContainText('Consumption');
+  await expect(page.locator('.case-callout')).toContainText('does not implement Consumption as a sixth versioned record type');
+  await expect(page.locator('.pf-timing table')).toBeVisible();
+  await expect(page.locator('.pf-timing')).toContainText('human review');
+  await expect(page.getByText('Earlier research and release evidence')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Previous research snapshot' })).toBeHidden();
+  await expect(page.getByRole('heading', { name: 'Related research: the five-layer decision engine' })).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(2);
-});
-
-test('Prefrontal walkthrough plays once, pauses and honors reduced motion', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.clock.install();
-  await page.goto('/projects/prefrontal-context-layer.html#system2-release');
-  const demo = page.locator('[data-pf]');
-  await demo.getByRole('button', { name: 'Play walkthrough' }).click();
-  await page.clock.runFor(3301);
-  await expect(demo).toHaveAttribute('data-step', '1');
-  await demo.getByRole('button', { name: 'Pause walkthrough' }).click();
-  await page.clock.runFor(4000);
-  await expect(demo).toHaveAttribute('data-step', '1');
-  expect(await demo.locator('.pf-packet').evaluate(el => getComputedStyle(el).transitionDuration)).toBe('0s');
-  await demo.getByRole('button', { name: 'Play walkthrough' }).click();
-  await page.clock.runFor(14000);
-  await expect(demo.getByRole('button', { name: 'Replay walkthrough' })).toBeVisible();
-  await expect(demo).toHaveAttribute('data-step', '5');
-  await page.clock.runFor(4000);
-  await expect(demo).toHaveAttribute('data-step', '5');
-});
-
-test('Prefrontal evidence is readable without script', async ({ browser }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false });
-  const page = await context.newPage();
-  await page.goto('/projects/prefrontal-context-layer.html#system2-release');
-  await expect(page.locator('[data-pf-controls]')).toBeHidden();
-  await expect(page.locator('.pf-transcript')).toHaveAttribute('open', '');
-  await expect(page.getByRole('link', { name: 'Source correction assertions' })).toBeVisible();
-  await expect(page.getByText(/delivery still returns stale_source/i)).toBeVisible();
-  await context.close();
 });

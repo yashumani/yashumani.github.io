@@ -4,7 +4,7 @@ test('Taxonomy is a distinct layer, with a replay of a supported and a withheld 
   await page.goto('/');
   await page.getByRole('link', { name: 'Explore the Taxonomy walkthrough' }).click();
   const map = page.locator('[data-pf-map]');
-  await expect(map.locator('[data-layer] > strong')).toHaveText(['Data', 'Metric', 'Taxonomy', 'Ontology', 'Interpretation']);
+  await expect(page.locator('main figure')).toHaveCount(2);
   await expect(map.locator('[data-map-outcome]')).toHaveText("2 completed orders");
   await map.getByRole('button', { name: "Store × Postpaid" }).click();
   await expect(map.locator('[data-map-outcome]')).toHaveText("Store slice withheld");

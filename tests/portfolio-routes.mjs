@@ -51,7 +51,7 @@ for (const route of projectRoutes) {
     expect(gap).toBeGreaterThan(0);
     await expect(page.locator('.case-toc')).toBeVisible();
     const reviewDate = route.endsWith('/prefrontal-context-layer.html')
-      ? 'October 2, 2026'
+      ? 'December 1, 2026'
       : route.endsWith('/thread-conversational-intelligence.html')
       ? 'September 21, 2026'
       : route.endsWith('/agentic-harness-builder.html')
