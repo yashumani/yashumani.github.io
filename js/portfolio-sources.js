@@ -4,7 +4,12 @@
   window.PORTFOLIO_PROJECT_SOURCES = {
     'prefrontal-context-layer.html': [
       {
-        label: 'Four-layer governed-delivery pilot',
+        label: 'Five-layer Taxonomy pilot evidence',
+        url: 'https://github.com/yashumani/Prefrontal-LLM-ASD-STE100/blob/ad68913394ba1551c51846753dcc2cfd167751b6/pilot/TAXONOMY.md',
+        note: 'Pinned source for governed slicing and the supported and withheld examples.'
+      },
+      {
+        label: 'Original four-layer release replay',
         url: 'https://github.com/yashumani/Prefrontal-LLM-ASD-STE100/blob/66a78936b4c098b88fdd08c5d395170d5e6c8cc8/pilot/README.md',
         note: 'Public architecture and limitations for the separate source-correction walkthrough.'
       },
