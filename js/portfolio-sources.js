@@ -14,26 +14,6 @@
         note: 'Public architecture and limitations for the separate source-correction walkthrough.'
       },
       {
-        label: 'Related five-layer decision-engine repository (restricted access)',
-        url: 'https://github.com/yashumani/system-2-brain-context-layer',
-        note: 'Implementation and evaluation for the separate five-layer decision-engine section, not the four-layer release pilot.'
-      },
-      {
-        label: 'Prefrontal decision surface (architecture 12)',
-        url: 'https://github.com/yashumani/system-2-brain-context-layer/blob/main/docs/architecture/12-decisions.md',
-        note: 'The seven gates, the fixed precedence between them, and why the published margin is a separation statistic rather than a calibrated probability.'
-      },
-      {
-        label: 'Prefrontal learning loop (architecture 14)',
-        url: 'https://github.com/yashumani/system-2-brain-context-layer/blob/main/docs/architecture/14-learning.md',
-        note: 'How served failures are classified by remedy and routed, with the router and gap-recall figures and their honest limits.'
-      },
-      {
-        label: 'Evaluation scoreboard',
-        url: 'https://github.com/yashumani/system-2-brain-context-layer/blob/main/evals/README.md',
-        note: 'Held-out and in-sample results per question set, including the sets the system fails on purpose.'
-      },
-      {
         label: 'Kahneman, Thinking, Fast and Slow',
         url: 'https://us.macmillan.com/books/9780374533557/thinkingfastandslow',
         note: 'Source of the dual-process framing and the attribute-substitution failure the layer is built to detect, not an implementation dependency.'

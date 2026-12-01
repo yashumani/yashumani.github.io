@@ -57,7 +57,7 @@
       'prefrontal-context-layer.html': 'October 2, 2026'
     };
     var reviewDate = reviewDates[slug] || 'August 13, 2026';
-    if (stamp) {
+    if (stamp && !main.hasAttribute('data-authored-review')) {
       stamp.textContent = 'Content and source snapshot reviewed ' + reviewDate + ' · Project metrics and maturity claims apply to this case study, not the profile as a whole.';
     }
     main.setAttribute('data-attribution-ready', 'true');

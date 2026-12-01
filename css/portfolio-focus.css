@@ -118,3 +118,17 @@
 .pf-map[data-trace="gap"] .pf-map-layer[data-layer="interpretation"] { border-color: #ffa9ba; background: #372133; }
 .pf-map[data-trace="gap"] .pf-map-flow i { width: 86%; background: #ffa9ba; }
 .pf-map[data-trace="gap"] .pf-map-outcome strong { color: #ffa9ba; }
+
+/* Current Prefrontal: short request replay, detailed architecture, measured pilot timing. */
+#decision-engine-note, #prefrontal-timing { scroll-margin-top: 108px; }
+.mechanism-figure .m-node rect.pf-taxonomy-row { fill: var(--accent-soft); stroke: var(--accent); }
+.pf-timing { margin-block: 14px 20px; }
+.pf-timing table { border-collapse: collapse; width: 100%; text-align: left; font-variant-numeric: tabular-nums; }
+.pf-timing th, .pf-timing td { border-bottom: 1px solid var(--line); padding: 9px 8px; }
+.pf-timing tbody th { font-weight: 600; }
+.pf-timing td { white-space: nowrap; }
+.pf-timing caption { text-align: left; margin-bottom: 8px; color: var(--text-muted); font-size: .85rem; }
+.pf-timing-notes { font-size: .88rem; }
+@media(max-width: 440px) {
+ .pf-timing th, .pf-timing td { padding-inline: 5px; font-size: .86rem; }
+}
