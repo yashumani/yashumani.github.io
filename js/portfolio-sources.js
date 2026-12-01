@@ -4,9 +4,14 @@
   window.PORTFOLIO_PROJECT_SOURCES = {
     'prefrontal-context-layer.html': [
       {
-        label: 'Prefrontal repository',
+        label: 'Four-layer governed-delivery pilot',
+        url: 'https://github.com/yashumani/Prefrontal-LLM-ASD-STE100/blob/66a78936b4c098b88fdd08c5d395170d5e6c8cc8/pilot/README.md',
+        note: 'Public architecture and limitations for the separate source-correction walkthrough.'
+      },
+      {
+        label: 'Related five-layer decision-engine repository (restricted access)',
         url: 'https://github.com/yashumani/system-2-brain-context-layer',
-        note: 'Primary implementation, tests, architecture documents, decision records, and the measurement scripts behind every figure on this page.'
+        note: 'Implementation and evaluation for the separate five-layer decision-engine section, not the four-layer release pilot.'
       },
       {
         label: 'Prefrontal decision surface (architecture 12)',
