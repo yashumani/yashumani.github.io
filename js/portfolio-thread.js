@@ -8,6 +8,7 @@
 
   function updateHome() {
     var work = document.getElementById('work');
+    if (!work || work.hasAttribute('data-curated-work')) return;
     var professional = work && work.querySelector('[data-work-group="professional"]');
     var list = professional && professional.querySelector('.work-list');
     var entry = work && work.querySelector('[data-project="thread-conversational-intelligence"]');
@@ -23,6 +24,7 @@
 
   function updateResume() {
     var grid = document.querySelector('.resume-project-grid');
+    if (!grid || grid.hasAttribute('data-curated-work')) return;
     var thread = grid && grid.querySelector('a[href="projects/thread-conversational-intelligence.html"]');
     if (grid && thread && grid.firstElementChild !== thread) grid.insertBefore(thread, grid.firstElementChild);
 
@@ -32,7 +34,7 @@
 
   function updatePresentation() {
     var slide = document.querySelector('[data-presentation] [data-title="Independent portfolio"]');
-    if (!slide) return;
+    if (!slide || slide.hasAttribute('data-curated-work')) return;
     var heading = slide.querySelector('.slide-heading h2');
     if (heading) heading.textContent = 'Ten independent systems used as technical evidence';
     var grid = slide.querySelector('.project-chip-grid');

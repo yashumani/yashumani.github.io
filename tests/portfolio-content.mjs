@@ -18,20 +18,23 @@ for (const route of animatedRoutes) {
 
 test('homepage presents hiring-facing positioning and role-aligned project order', async ({ page }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('.work-entry')).toHaveCount(11, { timeout: 8_000 });
+  await expect(page.locator('.work-entry')).toHaveCount(6, { timeout: 8_000 });
   await expect(page.locator('.career-proof article')).toHaveCount(4);
-  await expect(page.getByRole('heading', { name: 'I build the system behind the decision.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'I build governed AI agents for business intelligence.' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'View professional profile' })).toHaveAttribute('href', 'resume.html');
   await expect(page.getByRole('link', { name: 'Explore selected systems' })).toHaveAttribute('href', '#work');
 
   const professional = page.locator('[data-work-group="professional"]');
-  const lab = page.locator('[data-work-group="lab"]');
-  await expect(professional.locator('.work-entry')).toHaveCount(8);
-  await expect(lab.locator('.work-entry')).toHaveCount(3);
-  await expect(professional.locator('.work-entry').first().getByRole('heading', { name: 'THREAD — Trusted Analytics for Decisions', exact: true })).toBeVisible();
+  const archive = page.locator('#additional-work');
+  await expect(professional.locator('.work-entry')).toHaveCount(6);
+  await expect(archive.locator('a')).toHaveCount(5);
+  await expect(archive.locator('details')).not.toHaveAttribute('open', '');
+  await archive.locator('summary').click();
+  await expect(archive.getByRole('link', { name: 'Mangrok Recipe Vault' })).toBeVisible();
+  await expect(archive.getByRole('link', { name: 'ForkWise', exact: true })).toBeVisible();
+  await expect(professional.locator('.work-entry').first().getByRole('heading', { name: 'Prefrontal — A System 2 Context Layer', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Unified Knowledge Base — AI Brain', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'HarnessLab — Agentic Harness Builder', exact: true })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'ForkWise — Open Source Reviewer', exact: true })).toBeVisible();
   await expect(page.locator('body')).not.toContainText('showcased systems');
   await expect(page.getByText('457', { exact: true })).toHaveCount(0);
   await expect(page.getByText('200+', { exact: true })).toHaveCount(0);
@@ -44,7 +47,7 @@ test('homepage adds a source-labeled resume section and navigation', async ({ pa
   await expect(section).toBeVisible({ timeout: 8_000 });
   await expect(section).toContainText('Senior Manager · Business Intelligence · Data Analytics');
   await expect(section).toContainText('verified resume record');
-  await expect(section).toContainText('Eleven systems with explicit maturity labels');
+  await expect(section).toContainText('Selected BI and agentic AI case studies');
   await expect(section.getByRole('link', { name: 'View resume and career evidence' })).toHaveAttribute('href', 'resume.html');
   await expect(section.getByRole('link', { name: 'Open professional presentation' })).toHaveAttribute('href', 'professional-profile.html');
   await expect(page.locator('#capabilities .section-index')).toHaveText('03 / How I create value');
@@ -61,8 +64,7 @@ test('resume page separates career history, current title, and portfolio evidenc
   await expect(main).toContainText('Business Data Analyst I');
   await expect(main).toContainText('Technical Support Associate, Tier 1');
   await expect(main).toContainText('Data Analytics and Business Statistics');
-  await expect(page.locator('.resume-project')).toHaveCount(10);
-  await expect(page.getByRole('heading', { name: 'ForkWise — Open Source Reviewer', exact: true })).toBeVisible();
+  await expect(page.locator('.resume-project')).toHaveCount(6);
   await expect(page.getByRole('link', { name: 'Open professional presentation' })).toHaveAttribute('href', 'professional-profile.html');
   await expect(page.getByRole('link', { name: 'Open presentation' })).toHaveAttribute('href', 'professional-profile.html');
   await expect(page.locator('body')).not.toContainText('+1 (555) 010-0100');
@@ -85,7 +87,7 @@ test('professional presentation has fifteen source-labeled slides and working co
   await expect(page.locator('[data-slide]:not([hidden])')).toHaveCount(1);
   await expect(page.locator('[data-presentation-status]')).toHaveText('Slide 1 of 15');
   await expect(page.locator('.presentation-source-note')).toContainText('March 4, 2023 resume snapshot');
-  await expect(page.locator('body')).toContainText('Ten independent systems used as technical evidence');
+  await expect(page.locator('body')).toContainText('Selected systems for agentic AI and business intelligence');
   await expect(page.locator('body')).toContainText('The goal is not to add AI everywhere. The goal is to make useful work easier.');
   await expect(page.locator('body')).not.toContainText('+1 (555) 010-0100');
 

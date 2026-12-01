@@ -47,7 +47,7 @@
 
   function updateHome() {
     var work = document.getElementById('work');
-    if (!work) return;
+    if (!work || work.hasAttribute('data-curated-work')) return;
     var professional = work.querySelector('[data-work-group="professional"]');
     var list = professional && professional.querySelector('.work-list');
     if (!list) return;
@@ -75,7 +75,7 @@
 
   function updateResumePage() {
     var grid = document.querySelector('.resume-project-grid');
-    if (!grid) return;
+    if (!grid || grid.hasAttribute('data-curated-work')) return;
 
     if (!grid.querySelector('a[href="projects/forkwise-open-source-reviewer.html"]')) {
       var link = document.createElement('a');
@@ -99,7 +99,7 @@
     });
 
     var slide = presentation.querySelector('[data-title="Independent portfolio"]');
-    if (slide) {
+    if (slide && !slide.hasAttribute('data-curated-work')) {
       var heading = slide.querySelector('.slide-heading h2');
       if (heading) heading.textContent = 'Ten independent systems used as technical evidence';
       var grid = slide.querySelector('.project-chip-grid');
