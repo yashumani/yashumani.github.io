@@ -25,7 +25,7 @@
     <div class="wrap nav-shell">
       <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">YS</span><span>Yashu Sharma</span></a>
       <nav class="site-nav" aria-label="Primary navigation">
-        <a href="#work">Work</a><a href="resume.html">Resume</a><a href="#capabilities">Capabilities</a><a href="#writing">Writing</a><a href="#about">About</a><a href="#contact">Contact</a>
+        <a href="#work">Work</a><a href="#skills-mcps">Skills &amp; MCPs</a><a href="resume.html">Resume</a><a href="#capabilities">Capabilities</a><a href="#writing">Writing</a><a href="#about">About</a><a href="#contact">Contact</a>
         <button class="theme-toggle" type="button" aria-label="Use dark mode"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>
       </nav>
     </div>
@@ -80,6 +80,47 @@
       </div>
     </section>
 
+    <section class="section section-agent-tools" id="skills-mcps" aria-labelledby="skills-mcps-title">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <div><p class="section-index">02 / Reusable agent tooling</p><h2 id="skills-mcps-title">Skills &amp; MCPs</h2></div>
+          <p>Skills give an agent a workflow to follow. Model Context Protocol (MCP) tools give it a defined way to retrieve context or request work. Here are examples built around business intelligence.</p>
+        </div>
+        <div class="agent-tool-grid">
+          <article class="agent-tool agent-tool-featured reveal" id="scavenger-skill">
+            <div class="agent-tool-meta"><span class="mono-label">Agent skill</span><span class="status-badge status-live">Public release candidate</span></div>
+            <h3>Scavenger</h3>
+            <p>Turns a project brief into a sourced build-versus-reuse decision. It maps requirements to components and checks evidence, licensing, and deployment constraints before recommending reuse.</p>
+            <details>
+              <summary>See the dashboard-to-video research pilot</summary>
+              <p><strong>Question:</strong> Can a single dashboard brief become a short video without changing the numbers?</p>
+              <ul>
+                <li><strong>Test first:</strong> HyperFrames for local HTML-to-video rendering.</li>
+                <li><strong>Reference only:</strong> motionmaxxing for timing and transitions, without bundling its runtime.</li>
+                <li><strong>Build:</strong> deterministic KPI calculation, source references, and a check that every numeric claim matches its input.</li>
+              </ul>
+              <p>The evidence record passed structural validation. That does not verify every claim or clear a dependency for reuse. No video was rendered, and installed-agent behavior was not tested in this pilot.</p>
+            </details>
+            <a href="https://github.com/yashumani/scavenger/blob/f0fc7aaec72ae6484bd98fcec77b188918e449da/SKILL.md">Read the Scavenger skill</a>
+          </article>
+          <article class="agent-tool reveal" id="prefrontal-knowledge-mcp">
+            <div class="agent-tool-meta"><span class="mono-label">MCP server</span><span class="status-badge status-live">Local implementation</span></div>
+            <h3>Prefrontal Knowledge MCP</h3>
+            <p>Lets a local Codex session find and retrieve approved, published knowledge. Two scoped, read-only tools check permissions and current source files before returning records.</p>
+            <p>It is not a hosted service or a cross-metric execution engine.</p>
+            <a href="https://github.com/yashumani/Prefrontal-LLM-ASD-STE100/blob/89f412b380881b71c9a169eb33037835a15bdeea/pilot/CODEX.md">Read the local MCP setup</a>
+          </article>
+          <article class="agent-tool reveal" id="dashboard-video-mcp">
+            <div class="agent-tool-meta"><span class="mono-label">MCP design</span><span class="status-badge">Research only</span></div>
+            <h3>Dashboard-to-Video MCP</h3>
+            <p>Separates planning from rendering. An agent proposes a storyboard using validated fact IDs. A local renderer would use the reviewed storyboard to produce the video.</p>
+            <p>Next proof: a 30-second synthetic dashboard video whose labels match the source data. No server or video has shipped.</p>
+            <a href="#scavenger-skill">See the Scavenger research</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section section-capabilities" id="capabilities"><div class="wrap"><div class="section-heading reveal"><div><p class="section-index">03 / How I create value</p><h2>Leadership judgment backed by enough technical depth to inspect the work.</h2></div><p>The tools change by project. The recurring work is defining the decision, establishing ownership and quality, designing the delivery system, and placing AI inside an accountable boundary.</p></div><div class="skill-map">
       <article class="skill-group reveal"><p class="mono-label">Analytics strategy and decision systems</p><h3>Turn a business question into an operating model.</h3><ul><li>Metric contracts, grain, time semantics, and comparison logic</li><li>Variance investigation and evidence-backed drill paths</li><li>Decision-centered dashboard and workflow design</li><li>Business-user requirements and adoption-conscious delivery</li><li>Clear definitions of success, limits, and ownership</li></ul></article>
       <article class="skill-group reveal"><p class="mono-label">Data quality and governance</p><h3>Make the source of truth inspectable.</h3><ul><li>Analysis-readiness gates and data-quality profiling</li><li>Ontology, lineage, evidence, and review-state models</li><li>Human review, policy-gated publishing, audit, and deletion</li><li>Source permissions, canonical identifiers, and data lineage</li><li>Source attribution and current-state claims</li></ul></article>
@@ -116,7 +157,7 @@
     </section>
   </main>
 
-  <footer class="site-footer site-footer-home"><div class="wrap footer-row"><p>© <span data-current-year>2026</span> Yashu Sharma</p><nav aria-label="Footer navigation"><a href="#top">Top</a><a href="#work">Work</a><a href="resume.html">Resume</a><a href="#writing">Writing</a><a href="#contact">Contact</a></nav></div></footer>
+  <footer class="site-footer site-footer-home"><div class="wrap footer-row"><p>© <span data-current-year>2026</span> Yashu Sharma</p><nav aria-label="Footer navigation"><a href="#top">Top</a><a href="#work">Work</a><a href="#skills-mcps">Skills &amp; MCPs</a><a href="resume.html">Resume</a><a href="#writing">Writing</a><a href="#contact">Contact</a></nav></div></footer>
   <script src="js/main.js"></script>
 </body>
 </html>

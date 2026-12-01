@@ -132,3 +132,18 @@
 @media(max-width: 440px) {
  .pf-timing th, .pf-timing td { padding-inline: 5px; font-size: .86rem; }
 }
+
+/* Skills and MCPs are reusable artifacts, distinct from the capability map. */
+.section-agent-tools, .agent-tool { scroll-margin-top: 104px; }
+.agent-tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.agent-tool { min-width: 0; border: 1px solid var(--line); border-radius: 12px; padding: clamp(16px, 3vw, 26px); }
+.agent-tool-featured { grid-column: 1 / -1; border-inline-start: 3px solid var(--accent); }
+.agent-tool-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+.agent-tool h3 { margin: 10px 0 6px; }
+.agent-tool p { margin: 6px 0 10px; max-width: 68ch; }
+.agent-tool > a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .2em; }
+.agent-tool details { border-top: 1px solid var(--line); margin-top: 12px; }
+.agent-tool summary { cursor: pointer; min-height: 44px; align-content: center; font-weight: 650; }
+.agent-tool details ul { padding-inline-start: 1.3rem; }
+.agent-tool details li { margin-block: 4px; }
+@media (max-width: 620px) { .agent-tool-grid { grid-template-columns: minmax(0, 1fr); } }
