@@ -73,3 +73,48 @@
 @media (prefers-reduced-motion: reduce) {
   .pf-feature *, .pf-feature *::before { transition-duration: 0s !important; animation: none !important; }
 }
+
+/* The semantic stack and the release path are separate. */
+.pf-semantic-stack { margin-block: clamp(32px, 6vw, 76px); scroll-margin-top: 92px; }
+.pf-map { margin: 0; color: #f5f2ff; background: radial-gradient(ellipse at 40% 0%, #33254d, #181323 68%); border: 1px solid #564767; border-radius: 14px; padding: clamp(14px, 3vw, 28px); }
+.pf-map-title { color: #cbbfff; margin: 0 0 10px; }
+.pf-map-layers { margin: 0 !important; padding: 0 !important; list-style: none; position: relative; display: grid; gap: 5px; }
+.pf-map-layer { display: grid; grid-template-columns: 2.2rem minmax(7.3rem, .65fr) minmax(0, 1.55fr); align-items: center; gap: 5px 14px; border: 1px solid #554769; border-radius: 6px; padding: 8px 10px; margin: 0 !important; background: #22192f; transition: background-color 260ms, border-color 260ms; }
+.pf-map-layer[data-layer="taxonomy"] { border-color: #b3a3ff; background: #34254c; }
+.pf-map-index { color: #cbbfff; font: 700 .72rem/1.3 ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+.pf-map-layer strong { color: #fbf8ff; overflow-wrap: anywhere; }
+.pf-map-layer span:last-child { color: #ded5ed; font-size: .87rem; line-height: 1.4; }
+.pf-map-layer b { color: #fbf8ff; font-weight: 600; }
+.pf-map-trace { margin-top: 14px; padding-top: 14px; border-top: 1px solid #605173; }
+.pf-map-trace p { margin: 0; }
+.pf-map-outcome { min-height: 74px; }
+.pf-map-outcome strong { display: block; color: #cabaff; font-size: 1.07rem; }
+.pf-map-outcome [data-map-detail] { color: #ded5ed; font-size: .89rem; margin-top: 4px; }
+.pf-map[data-trace="blocked"] .pf-map-outcome strong { color: #ffa9ba; }
+.pf-map[data-trace="blocked"] .pf-map-layer[data-layer="taxonomy"] { border-color: #ffa9ba; background: #372133; }
+.pf-map-flow { position: relative; height: 4px; margin: 12px 6px; border-radius: 3px; background: #574b6e; }
+.pf-map-flow i { position:absolute; width: 100%; height: 100%; background: #b3a3ff; border-radius: inherit; transition: width 540ms cubic-bezier(.2,.75,.25,1), background-color 220ms; }
+.pf-map[data-trace="blocked"] .pf-map-flow i { width: 50%; background: #ffa9ba; }
+.pf-map-flow i::after { content: ""; position: absolute; right: 0; top: 50%; height: 10px; width: 10px; transform: translate(50%, -50%); border-radius: 50%; background: inherit; }
+.pf-map-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+.pf-map-actions[hidden] { display: none; }
+.pf-map-actions button { background: #22192f; color: #f5f2ff; border: 1px solid #7f6e9a; border-radius: 5px; min-height: 44px; padding: 6px 12px; font: inherit; cursor: pointer; }
+.pf-map-actions button[aria-pressed="true"] { background: #41345c; border-color: #cbbfff; }
+.pf-map-caption, .pf-map-evidence { font-size: .86rem; }
+.pf-map-caption { color: #ded5ed; margin-top: 12px; }
+.pf-map-evidence { margin-top: 10px; }
+@media(max-width:560px) {
+  .pf-map-layer { grid-template-columns: 1.55rem minmax(0,1fr); gap: 2px 7px; }
+  .pf-map-layer span:last-child { grid-column: 2; }
+  .pf-map-outcome { min-height: 108px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .pf-semantic-stack *, .pf-semantic-stack *::after { transition: none !important; animation: none !important; }
+}
+
+.pf-map-actions[hidden] + .pf-map-flow { display: none; }
+
+.pf-map[data-trace="comparison"] .pf-map-layer[data-layer="ontology"] { border-color: #b3a3ff; background: #34254c; }
+.pf-map[data-trace="gap"] .pf-map-layer[data-layer="interpretation"] { border-color: #ffa9ba; background: #372133; }
+.pf-map[data-trace="gap"] .pf-map-flow i { width: 86%; background: #ffa9ba; }
+.pf-map[data-trace="gap"] .pf-map-outcome strong { color: #ffa9ba; }

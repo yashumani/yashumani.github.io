@@ -2,7 +2,8 @@ import { test, expect } from '@playwright/test';
 
 test('Prefrontal homepage path withholds stale context until publication', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'See the animated walkthrough' }).click();
+  await page.getByRole('link', { name: 'Explore the Taxonomy walkthrough' }).click();
+  await page.getByRole('link', { name: 'Replay the original source-correction case' }).click();
   await expect(page).toHaveURL(/prefrontal-context-layer\.html#system2-release$/);
   const demo = page.locator('[data-pf]');
   const value = demo.locator('[data-pf-value]');
