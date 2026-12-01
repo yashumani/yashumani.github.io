@@ -46,7 +46,7 @@ test('Prefrontal evidence is readable without script', async ({ browser }) => {
   const page = await context.newPage();
   await page.goto('/projects/prefrontal-context-layer.html#system2-release');
   await expect(page.locator('[data-pf-controls]')).toBeHidden();
-  await page.getByText('Read the sequence and inspect the evidence').click();
+  await expect(page.locator('.pf-transcript')).toHaveAttribute('open', '');
   await expect(page.getByRole('link', { name: 'Source correction assertions' })).toBeVisible();
   await expect(page.getByText(/delivery still returns stale_source/i)).toBeVisible();
   await context.close();

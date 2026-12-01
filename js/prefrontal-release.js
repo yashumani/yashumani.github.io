@@ -82,5 +82,6 @@
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden && timer !== null) stop(); });
   render(0);
+  figure.closest('.pf-feature').querySelector('.pf-transcript').open = false;
   query('[data-pf-controls]').hidden = false;
 })();
