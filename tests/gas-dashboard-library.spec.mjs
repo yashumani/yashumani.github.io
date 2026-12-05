@@ -12,6 +12,7 @@ test('portfolio opens the library and all six screenshots load', async ({ page, 
   await page.getByRole('link', { name: 'Explore the GAS Dashboard Library' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('GAS Dashboard');
   await expect(page.locator("header.site-header")).toHaveCount(1);
+  await expect(page.getByRole("link", { name: "Yashu Sharma home" })).toBeVisible();
   await expect(page.locator('.gas-grid article')).toHaveCount(6);
   await page.getByRole('link', { name: 'Browse the templates' }).click();
   await expect(page).toHaveURL(/#library$/);
