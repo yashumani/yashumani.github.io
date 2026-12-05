@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GAS Dashboard Library | Yashu Sharma</title>
+  <meta name="description" content="Six visual Google Apps Script examples for Sheets-backed BI, with screenshots, interactive previews, field lists, and setup notes.">
+  <link rel="canonical" href="https://yashumani.github.io/projects/gas-dashboard-library.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GAS Dashboard Library | Yashu Sharma">
+  <meta property="og:description" content="Explore six Sheets-backed BI patterns, from revenue tracking to exception monitoring and request intake.">
+  <meta property="og:url" content="https://yashumani.github.io/projects/gas-dashboard-library.html">
+  <meta property="og:image" content="https://yashumani.github.io/assets/gas-dashboard-library/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GAS Dashboard Library next to a sample Revenue Pulse dashboard">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="../js/theme-init.js"></script>
+  <link rel="icon" href="../assets/images/avatar.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/media.css">
+  <link rel="stylesheet" href="../css/gas-dashboard-library.css">
+</head>
+<body class="gas-library">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header gas-header">
+    <div class="wrap gas-header-inner">
+      <a class="brand" href="../index.html" aria-label="Yashu Sharma home"><span class="brand-mark" aria-hidden="true">YS</span><span>Yashu Sharma</span></a>
+      <nav aria-label="Library navigation">
+        <a href="../index.html#bi-tools">BI Tools</a>
+        <a href="#library">Templates</a>
+        <a href="#setup">Setup</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="wrap gas-main">
+    <section class="gas-hero" aria-labelledby="gas-title">
+      <div class="gas-hero-main">
+        <p class="mono-label">BI Tools / Google Apps Script</p>
+        <h1 id="gas-title">GAS Dashboard<br>Library</h1>
+        <p>Six ways to turn a Sheet into a usable dashboard or workflow. See the actual interfaces, try them with fictional data, and inspect the columns and setup behind each one.</p>
+        <div class="gas-hero-links">
+          <a class="button button-primary" href="#library">Browse the templates</a>
+          <a class="button button-secondary" href="https://yashumani.github.io/gas-dashboard-designs/">Open GAS Design Atlas</a>
+        </div>
+      </div>
+      <aside class="gas-readout" aria-label="Library inventory">
+        <p class="mono-label">Pattern inventory</p>
+        <p class="gas-readout-value">06</p>
+        <p>Templates</p>
+        <ul><li><span>Dashboards</span><strong>03</strong></li><li><span>Workspaces</span><strong>02</strong></li><li><span>Intake forms</span><strong>01</strong></li></ul>
+        <p class="gas-readout-note">Browser previews · Fictional data</p>
+      </aside>
+    </section>
+    <section class="gas-why" aria-labelledby="gas-why-title">
+      <div><p class="mono-label">Why I built it</p><h2 id="gas-why-title">Prove the workflow before adding AI.</h2></div>
+      <div><p>Sheets is where many BI workflows start. I built these examples to compare which interface fits the decision: a trend for performance, an exception list for stock, or a form for structured intake.</p><p>Each template names its input columns before anything is rendered. That makes it easier to test what a person sees and what an agent could eventually consume. These are BI interface examples, not AI agents.</p></div>
+    </section>
+    <section id="library" class="gas-section" aria-labelledby="gas-library-title">
+      <div class="gas-section-heading">
+        <div><p class="mono-label">01 / Template library</p><h2 id="gas-library-title">Pick the workflow you need.</h2></div>
+        <p>Open any screenshot at full size, or use the live preview to try the interface. All screenshots and demos use fictional records.</p>
+      </div>
+      <div class="gas-grid">
+      <article class="gas-card" id="revenue-pulse">
+        <a class="gas-thumb" href="../assets/gas-dashboard-library/revenue-pulse.webp" aria-label="Open Revenue Pulse screenshot">
+          <img src="../assets/gas-dashboard-library/revenue-pulse.webp" width="960" height="600"  decoding="async" alt="">
+        </a>
+        <div class="gas-card-body">
+          <p class="mono-label gas-card-meta"><span>01 / Dashboard</span><span>Finance</span></p>
+          <h3>Revenue Pulse</h3>
+          <p class="gas-pattern">KPI strip + monthly trend</p>
+          <p>Track revenue against target and see whether operating margin moved with it.</p>
+          <p class="gas-fields"><strong>Sheet columns:</strong> Month, Revenue, Target, Costs.</p>
+          <ul class="gas-card-links" aria-label="Revenue Pulse links">
+            <li><a href="https://yashumani.github.io/gas-dashboard-designs/templates/revenue-pulse/Index.html" aria-label="Live preview: Revenue Pulse">Live preview</a></li>
+            <li><a href="https://github.com/yashumani/gas-dashboard-designs/blob/ea362b65c0c8edc6157fc7a7423a03db5c057c9c/templates/revenue-pulse/README.md" aria-label="Setup guide: Revenue Pulse">Setup guide</a></li>
+            <li><a href="https://github.com/yashumani/gas-dashboard-designs/tree/ea362b65c0c8edc6157fc7a7423a03db5c057c9c/templates/revenue-pulse" aria-label="Source files: Revenue Pulse">Source files</a></li>
+          </ul>
+        </div>
+      </article>
+      <article class="gas-card" id="inventory-monitor">
+        <a class="gas-thumb" href="../assets/gas-dashboard-library/inventory-monitor.webp" aria-label="Open Inventory Monitor screenshot">
+          <img src="../assets/gas-dashboard-library/inventory-monitor.webp" width="960" height="600"  decoding="async" alt="">
+        </a>
+        <div class="gas-card-body">
+          <p class="mono-label gas-card-meta"><span>02 / Dashboard</span><span>Operations</span></p>
+          <h3>Inventory Monitor</h3>
+          <p class="gas-pattern">Exception-first inventory table</p>
+          <p>Find items below their reorder point and see the value of stock on hand.</p>
+          <p class="gas-fields"><strong>Sheet columns:</strong> SKU, Item, Units, Reorder level, Unit cost.</p>
+          <ul class="gas-card-links" aria-label="Inventory Monitor links">
+            <li><a href="https://yashumani.github.io/gas-dashboard-designs/templates/inventory-monitor/Index.html" aria-label="Live preview: Inventory Monitor">Live preview</a></li>
+            <li><a href="https://github.com/yashumani/gas-dashboard-designs/blob/ea362b65c0c8edc6157fc7a7423a03db5c057c9c/templates/inventory-monitor/README.md" aria-label="Setup guide: Inventory Monitor">Setup guide</a></li>
+            <li><a href="https://github.com/yashumani/gas-dashboard-designs/tree/ea362b65c0c8edc6157fc7a7423a03db5c057c9c/templates/inventory-monitor" aria-label="Source files: Inventory Monitor">Source files</a></li>
+          </ul>
+        </div>
+      </article>
+      <article class="gas-card" id="budget-runway">
+        <a class="gas-thumb" href="../assets/gas-dashboard-library/budget-runway.webp" aria-label="Open Budget Runway screenshot">
+          <img src="../assets/gas-dashboard-library/budget-runway.webp" width="960" height="600"  decoding="async" alt="">
+        </a>
+        <div class="gas-card-body">
+          <p class="mono-label gas-card-meta"><span>03 / Dashboard</span><span>Planning</span></p>
+          <h3>Budget Runway</h3>
+          <p class="gas-pattern">Spend versus budget bars</p>
+          <p>Compare department spend and see where the most budget remains.</p>
+          <p class="gas-fields"><strong>Sheet columns:</strong> Department, Budget, Spend.</p>
+          <ul class="gas-card-links" aria-label="Budget Runway links">
+            <li><a href="https://yashumani.github.io/gas-dashboard-designs/templates/budget-runway/Index.html" aria-label="Live preview: Budget Runway">Live preview</a></li>
+            <li><a href="https://github.com/yashumani/gas-dashboard-designs/blob/ea362b65c0c8edc6157fc7a7423a03db5c057c9c/templates/budget-runway/README.md" aria-label="Setup guide: Budget Runway">Setup guide</a></li>
+            <li><a href="https://github.com/yashumani/gas-dashboard-designs/tree/ea362b65c0c8edc6157fc7a7423a03db5c057c9c/templates/budget-runway" aria-label="Source files: Budget Runway">Source files</a></li>
+          </ul>
+        </div>
+      </article>
+      <article class="gas-card" id="project-board">
+        <a class="gas-thumb" href="../assets/gas-dashboard-library/project-board.webp" aria-label="Open Project Board screenshot">
+          <img src="../assets/gas-dashboard-library/project-board.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        </a>
+        <div class="gas-card-body">
+          <p class="mono-label gas-card-meta"><span>04 / Workspace</span><span>Projects</span></p>
+          <h3>Project Board</h3>
+          <p class="gas-pattern">Three-stage status board</p>
+          <p>See which tasks are waiting or in progress and filter the board by owner.</p>
+          <p class="gas-fields"><strong>Sheet columns:</strong> Task, Stage, Owner, Team.</p>
+          <ul class="gas-card-links" aria-label="Project Board links">
+            <li><a href="https://yashumani.github.io/gas-dashboard-designs/templates/project-board/Index.html" aria-label="Live preview: Project Board">Live preview</a></li>
+            <li><a href="https://github.com/yashumani/gas-dashboard-designs/blob/ea362b65c0c8edc6157fc7a7423a03db5c057c9c/templates/project-board/README.md" aria-label="Setup guide: Project Board">Setup guide</a></li>
+            <li><a href="https://github.com/yashumani/gas-dashboard-designs/tree/ea362b65c0c8edc6157fc7a7423a03db5c057c9c/templates/project-board" aria-label="Source files: Project Board">Source files</a></li>
+          </ul>
+        </div>
+      </article>
+      <article class="gas-card" id="team-directory">
+        <a class="gas-thumb" href="../assets/gas-dashboard-library/team-directory.webp" aria-label="Open Team Directory screenshot">
+          <img src="../assets/gas-dashboard-library/team-directory.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        </a>
+        <div class="gas-card-body">
+          <p class="mono-label gas-card-meta"><span>05 / Workspace</span><span>People</span></p>
+          <h3>Team Directory</h3>
+          <p class="gas-pattern">Searchable staff cards</p>
+          <p>Find a fictional teammate by name, role or team.</p>
+          <p class="gas-fields"><strong>Sheet columns:</strong> Name, Role, Team, Location.</p>
+          <ul class="gas-card-links" aria-label="Team Directory links">
+            <li><a href="https://yashumani.github.io/gas-dashboard-designs/templates/team-directory/Index.html" aria-label="Live preview: Team Directory">Live preview</a></li>
+            <li><a href="https://github.com/yashumani/gas-dashboard-designs/blob/ea362b65c0c8edc6157fc7a7423a03db5c057c9c/templates/team-directory/README.md" aria-label="Setup guide: Team Directory">Setup guide</a></li>
+            <li><a href="https://github.com/yashumani/gas-dashboard-designs/tree/ea362b65c0c8edc6157fc7a7423a03db5c057c9c/templates/team-directory" aria-label="Source files: Team Directory">Source files</a></li>
+          </ul>
+        </div>
+      </article>
+      <article class="gas-card" id="request-desk">
+        <a class="gas-thumb" href="../assets/gas-dashboard-library/request-desk.webp" aria-label="Open Request Desk screenshot">
+          <img src="../assets/gas-dashboard-library/request-desk.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        </a>
+        <div class="gas-card-body">
+          <p class="mono-label gas-card-meta"><span>06 / Form</span><span>Intake</span></p>
+          <h3>Request Desk</h3>
+          <p class="gas-pattern">Validated intake form</p>
+          <p>Walk through form validation and preview how a submission becomes a row in Sheets.</p>
+          <p class="gas-fields"><strong>Sheet columns:</strong> Request ID, Submitted, Requester, Category, Summary.</p>
+          <ul class="gas-card-links" aria-label="Request Desk links">
+            <li><a href="https://yashumani.github.io/gas-dashboard-designs/templates/request-desk/Index.html" aria-label="Live preview: Request Desk">Live preview</a></li>
+            <li><a href="https://github.com/yashumani/gas-dashboard-designs/blob/ea362b65c0c8edc6157fc7a7423a03db5c057c9c/templates/request-desk/README.md" aria-label="Setup guide: Request Desk">Setup guide</a></li>
+            <li><a href="https://github.com/yashumani/gas-dashboard-designs/tree/ea362b65c0c8edc6157fc7a7423a03db5c057c9c/templates/request-desk" aria-label="Source files: Request Desk">Source files</a></li>
+          </ul>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section id="setup" class="gas-section gas-setup" aria-labelledby="gas-setup-title">
+      <div class="gas-section-heading">
+        <div><p class="mono-label">02 / Implementation notes</p><h2 id="gas-setup-title">From preview to a test Sheet</h2></div>
+        <p>The public demos run without Google sign-in. A Sheets-backed deployment is separate.</p>
+      </div>
+      <ol class="gas-steps">
+        <li><strong>Choose a pattern.</strong> Open its setup guide and confirm the expected sheet columns.</li>
+        <li><strong>Start in a test Sheet.</strong> For authorized reuse, open <em>Extensions → Apps Script</em> and follow the template notes for <code>Code.gs</code>, <code>Index.html</code>, and <code>setupTemplate</code>.</li>
+        <li><strong>Verify before sharing.</strong> In a personal deployment, choose access for yourself only where your organization allows it. Check the displayed values against the sample Sheet and verify the intended write behavior before expanding access.</li>
+      </ol>
+      <div class="gas-scope">
+        <p><strong>Scope:</strong> These are source and design previews, not certified production templates. Check reuse permissions before copying or redistributing code. The portfolio does not deploy to Google, connect to your Sheet, or run Sheets <code>=AI()</code> automatically.</p>
+        <ul class="gas-card-links">
+          <li><a href="https://github.com/yashumani/gas-dashboard-designs">Atlas repository</a></li>
+          <li><a href="https://developers.google.com/apps-script/guides/web">Google's web app guide</a></li>
+          <li><a href="https://github.com/yashumani/gas-dashboard-designs/blob/ea362b65c0c8edc6157fc7a7423a03db5c057c9c/README.md">Atlas implementation notes</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-row"><p>© 2026 Yashu Sharma</p><nav aria-label="Footer navigation"><a href="../index.html#bi-tools">Back to the portfolio</a></nav></div></footer>
+</body>
+</html>
