@@ -11,6 +11,14 @@ test('Taxonomy is a distinct layer, with a replay of a supported and a withheld 
   await expect(map).toHaveAttribute('data-trace', 'blocked');
   await map.getByRole('button', { name: "Online × Postpaid" }).click();
   await expect(map).toHaveAttribute('data-trace', 'allowed');
+  await expect(map.locator('[data-map-detail]')).toContainText('o1 and o2');
+  await map.getByRole('button', { name: 'Same count, different IDs' }).click();
+  await expect(map.locator('[data-map-outcome]')).toHaveText('Source check failed');
+  await expect(map.locator('[data-map-detail]')).toContainText('also counts 2 orders');
+  await expect(map.locator('[data-map-detail]')).toContainText('completed order o2 with cancelled order o6');
+  await map.getByRole('button', { name: 'Pending order' }).click();
+  await expect(map.locator('[data-map-outcome]')).toHaveText('Candidate rejected');
+  await expect(map.locator('[data-map-detail]')).toContainText('entire candidate fails');
   await map.getByRole('button', { name: 'Compare two metrics' }).click();
   await expect(map.locator('[data-map-outcome]')).toHaveText("Side-by-side comparison permitted");
   await map.getByRole('button', { name: 'Missing comparison rule' }).click();
@@ -25,7 +33,9 @@ test('Taxonomy evidence is readable without JavaScript', async ({ browser }) => 
   await page.goto('/projects/prefrontal-context-layer.html#taxonomy-layer');
   const map = page.locator('[data-pf-map]');
   await expect(map.locator('.pf-map-actions')).toBeHidden();
-  await expect(map.locator('.pf-map-static li')).toHaveCount(4);
+  await expect(map.locator('.pf-map-static li')).toHaveCount(6);
+  await expect(map.locator('[data-proof="mismatch"]')).toBeVisible();
+  await expect(map.locator('[data-proof="pending"]')).toBeVisible();
   await expect(map.getByText("Store slice withheld", { exact: true })).toBeVisible();
   await context.close();
 });
