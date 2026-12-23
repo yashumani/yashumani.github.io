@@ -35,3 +35,21 @@ test('the professional presentation uses the same six layers and shared knowledg
   await slide.getByRole('link', { name: 'Explore the Taxonomy walkthrough' }).click();
   await expect(page.locator('#taxonomy-layer')).toBeVisible();
 });
+
+test('Prefrontal slide controls fit narrow phones in and out of fullscreen', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/professional-profile.html#slide-13');
+  await page.evaluate(() => document.fonts.ready);
+  const bar = page.locator('.presentation-controls');
+  const toggle = bar.getByRole('button', { name: 'Fullscreen' });
+  for (const width of [320, 375]) {
+    await page.setViewportSize({ width, height: 710 });
+    await expect(toggle).toBeInViewport({ ratio: 1 });
+    for (const fullscreen of [true, false]) {
+      await toggle.click();
+      await expect.poll(() => page.evaluate(() => !!document.fullscreenElement)).toBe(fullscreen);
+      await expect(toggle).toBeInViewport({ ratio: 1 });
+      expect(await bar.evaluate(el => el.scrollWidth - el.clientWidth)).toBe(0);
+    }
+  }
+});

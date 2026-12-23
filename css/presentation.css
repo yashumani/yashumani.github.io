@@ -575,6 +575,11 @@
   .pf-context-layers h3 { font-size: 1rem; }
   .pf-context-layers p { font-size: .82rem; margin-top: 4px; }
 }
+@media screen and (max-width: 450px) {
+  .presentation-controls { gap: 4px; padding-inline: 6px; }
+  .presentation-controls span { min-width: 0; line-height: 1.25; text-wrap: balance; }
+  .presentation-controls button { min-height: 44px; padding-inline: 6px; font-size: .875rem; }
+}
 @media screen and (max-height: 790px) and (min-width: 781px) {
   .web-slide[data-title="Prefrontal"] { padding-block: 78px 112px; gap: 16px; max-height: 100vh; overflow-y: auto; }
   .pf-context-layers article { padding: 12px; }
