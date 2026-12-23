@@ -21,7 +21,7 @@
       {
         label: 'Ren et al., Robots That Ask For Help (KnowNo)',
         url: 'https://arxiv.org/abs/2307.01928',
-        note: 'Prior art for conformal abstention: a prediction set holding more than one option is a question for the caller. Adopted directly as the clarify action.'
+        note: 'KnowNo uses conformal prediction to decide when a robot should ask for help. It inspired a manual step in the synthetic rehearsal. A reviewer flags conflicts locally for the product owner without running a model.'
       }
     ],
     'thread-conversational-intelligence.html': [
