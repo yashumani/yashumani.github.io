@@ -4,7 +4,7 @@
   window.PORTFOLIO_PROJECT_SOURCES = {
     'prefrontal-context-layer.html': [
       {
-        label: 'Five-layer Taxonomy pilot evidence',
+        label: 'Synthetic Taxonomy pilot evidence',
         url: 'https://github.com/yashumani/prefrontal-context-layer-workspace/blob/ad68913394ba1551c51846753dcc2cfd167751b6/pilot/TAXONOMY.md',
         note: 'Pinned source for governed slicing and the supported and withheld examples.'
       },
