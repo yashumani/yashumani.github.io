@@ -9,7 +9,7 @@ These are wired into the public site and can receive metrics/media upgrades:
 | Project | Status | Next metric work |
 |---|---|---|
 | Agentic Knowledge & Research Runtime | Public | Confirm research time saved, review-cycle reduction, adoption, and stakeholder count if safe. |
-| Automated ML Pipeline Platform | Public | Confirm manual model-selection time reduced, retraining cadence, model governance usage, and business/user adoption if safe. |
+| MLOps Solution Accelerator | Public | Confirm manual model-selection time reduced, retraining cadence, model governance usage, and business/user adoption if safe. |
 
 ## 2026-08-01 GitHub review decision
 
@@ -20,7 +20,7 @@ for a current inventory of twelve.
 
 Promotion decisions:
 
-- Keep `MLOPS_SOLUTION_ACCELRATOR` as the strongest public engineering case
+- Keep `mlops-solution-accelerator` as the strongest public engineering case
   study.
 - Keep `yashumani.github.io` as the public presentation layer for case studies
   and working papers.

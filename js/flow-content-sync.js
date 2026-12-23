@@ -121,7 +121,7 @@
       setText(copy, 'The model proposes likely meal structure. User confirmation and versioned software own the final record and calculation.');
     }
     if (slug === 'mlops-solution-accelerator.html') {
-      setText(title, 'Automated ML platform: architecture and run flow');
+      setText(title, 'MLOps Solution Accelerator: architecture and run flow');
       setText(copy, 'The diagram follows a configured dataset through preparation, baseline comparison, recipe search, refinement, final evaluation, and registration.');
     }
     if (slug === 'agentic-knowledge-runtime.html') {

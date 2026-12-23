@@ -82,7 +82,7 @@
         "notes": "Public site carries case studies and July 2026 working papers."
       },
       {
-        "name": "MLOPS_SOLUTION_ACCELRATOR",
+        "name": "mlops-solution-accelerator",
         "role": "public_case_study",
         "publish_decision": "keep_promoted",
         "notes": "Strongest public engineering repo: Azure ML pipeline, 457 recipes, 18 components, task-family coverage, MLflow lineage."
@@ -178,7 +178,7 @@
       "impact_statement": "Makes AI-assisted research traceable, reviewable, and source-grounded before publication."
     },
     "mlops-solution-accelerator": {
-      "title": "Automated ML Pipeline Platform",
+      "title": "MLOps Solution Accelerator",
       "status": "public",
       "proof_metrics": [
         { "value": "457", "label": "candidate recipes" },

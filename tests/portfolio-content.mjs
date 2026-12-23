@@ -110,7 +110,7 @@ test('professional presentation is usable at a phone viewport', async ({ page })
   expect(overflow).toBeLessThanOrEqual(2);
 });
 
-test('DQ Check states its analytical, privacy, scale, and production boundaries', async ({ page }) => {
+test('FP&A Variance Copilot states its analytical, privacy, scale, and production boundaries', async ({ page }) => {
   await page.goto('/projects/dq-check-platform.html', { waitUntil: 'domcontentloaded' });
   const main = page.locator('main.case-study-wrap');
   await expect(main).toContainText('association and attribution, not proof of causation');

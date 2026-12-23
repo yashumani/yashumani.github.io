@@ -15,7 +15,7 @@ test('Taxonomy is a distinct layer, with a replay of a supported and a withheld 
   await expect(map.locator('[data-map-outcome]')).toHaveText("Side-by-side comparison permitted");
   await map.getByRole('button', { name: 'Missing comparison rule' }).click();
   await expect(map.locator('[data-map-outcome]')).toHaveText("Comparison withheld: rule missing");
-  await expect(page.getByRole('link', { name: 'Inspect the pinned Taxonomy evidence' })).toHaveAttribute('href', "https://github.com/yashumani/Prefrontal-LLM-ASD-STE100/blob/ad68913394ba1551c51846753dcc2cfd167751b6/pilot/TAXONOMY.md");
+  await expect(page.getByRole('link', { name: 'Inspect the pinned Taxonomy evidence' })).toHaveAttribute('href', "https://github.com/yashumani/prefrontal-context-layer-workspace/blob/ad68913394ba1551c51846753dcc2cfd167751b6/pilot/TAXONOMY.md");
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(2);
 });
 

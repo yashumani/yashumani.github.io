@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DQ Check Platform | Yashu Sharma</title>
+  <title>FP&amp;A Variance Copilot | Yashu Sharma</title>
   <meta name="description" content="A data-quality-aware anomaly and variance investigation platform that profiles analysis readiness before ranking drivers.">
   <link rel="canonical" href="https://yashumani.github.io/projects/dq-check-platform.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="DQ Check Platform | Yashu Sharma">
+  <meta property="og:title" content="FP&amp;A Variance Copilot | Yashu Sharma">
   <meta property="og:description" content="A live browser research prototype for data profiling, readiness gating, all-dimension investigation, contribution ranking, and grounded conversational analysis.">
   <meta property="og:url" content="https://yashumani.github.io/projects/dq-check-platform.html">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yashumani.github.io/assets/social/projects-dq-check-platform.jpg"><meta property="og:image:height" content="630"><meta property="og:image:width" content="1200"><meta property="og:image" content="https://yashumani.github.io/assets/social/projects-dq-check-platform.jpg">
@@ -39,8 +39,8 @@
   <main class="wrap case-study-wrap" id="main-content">
     <a class="back-link" href="../index.html#work"><span class="back-arrow">←</span> Featured work</a>
     <p class="paper-kicker">Data product / Quality engineering / Finance investigation</p>
-    <h1>DQ Check Platform</h1>
-    <p class="case-lede">I built DQ Check because an anomaly ranking is only useful when the data behind it is fit for analysis. The platform profiles the dataset first, shows what is safe to use, and recalculates the investigation every time the user narrows the cohort.</p>
+    <h1>FP&amp;A Variance Copilot</h1>
+    <p class="case-lede">I built the FP&amp;A Variance Copilot because an anomaly ranking is only useful when the data behind it is fit for analysis. The platform profiles the dataset first, shows what is safe to use, and recalculates the investigation every time the user narrows the cohort.</p>
 
     <div class="case-hero-meta" aria-label="Project metadata">
       <div><span>My role</span><strong>Product architecture, analytical design, TypeScript implementation, data-quality model</strong></div>
@@ -49,10 +49,10 @@
       <div><span>Reviewed</span><strong>August 13, 2026</strong></div>
     </div>
 
-    <p class="case-review-stamp">Content and source snapshot reviewed August 13, 2026 · Project metrics and maturity claims apply to this case study, not the profile as a whole.</p><div class="case-links" aria-label="DQ Check project links">
-      <a href="https://yashumani.github.io/drill-down-anamoly/" target="_blank" rel="noopener">Open live prototype</a>
-      <a href="https://github.com/yashumani/drill-down-anamoly" target="_blank" rel="noopener">View repository</a>
-      <a href="https://github.com/yashumani/drill-down-anamoly/blob/main/docs/deep-code-review-data-quality.md" target="_blank" rel="noopener">Read technical review</a>
+    <p class="case-review-stamp">Content and source snapshot reviewed August 13, 2026 · Project metrics and maturity claims apply to this case study, not the profile as a whole.</p><div class="case-links" aria-label="FP&amp;A Variance Copilot project links">
+      <a href="https://yashumani.github.io/fpa-variance-copilot/" target="_blank" rel="noopener">Open live prototype</a>
+      <a href="https://github.com/yashumani/fpa-variance-copilot" target="_blank" rel="noopener">View repository</a>
+      <a href="https://github.com/yashumani/fpa-variance-copilot/blob/main/docs/deep-code-review-data-quality.md" target="_blank" rel="noopener">Read technical review</a>
     </div>
 
     <nav class="case-toc" aria-label="On this page"><span>On this page</span><ol><li><a href="#why-i-built-it"><span>01</span><span>Why I built it</span></a></li><li><a href="#what-the-platform-does"><span>02</span><span>What the platform does</span></a></li><li><a href="#architecture"><span>03</span><span>Architecture</span></a></li><li><a href="#data-quality-comes-before-ranking"><span>04</span><span>Data quality comes before ranking</span></a></li><li><a href="#investigation-model"><span>05</span><span>Investigation model</span></a></li><li><a href="#what-works-today"><span>06</span><span>What works today</span></a></li><li><a href="#what-it-does-not-claim"><span>07</span><span>What it does not claim</span></a></li><li><a href="#security-and-privacy-boundary"><span>08</span><span>Security and privacy boundary</span></a></li><li><a href="#current-limits"><span>09</span><span>Current limits</span></a></li><li><a href="#what-i-learned"><span>10</span><span>What I learned</span></a></li></ol></nav><h2 id="why-i-built-it">Why I built it</h2>
@@ -79,7 +79,7 @@
     </div>
 
     <h2 id="architecture">Architecture</h2>
-    <div class="architecture-flow architecture-flow-six" role="img" aria-label="DQ Check architecture from file ingestion to quality profiling, investigation, shared state, and export">
+    <div class="architecture-flow architecture-flow-six" role="img" aria-label="FP&amp;A Variance Copilot architecture from file ingestion to quality profiling, investigation, shared state, and export">
       <div class="architecture-node"><span>01 / Input</span><strong>CSV and JSON parser</strong><small>Preserves identifiers, flattens shallow objects, enforces public-demo size limits, and records rejected rows.</small></div>
       <div class="architecture-node"><span>02 / Quality</span><strong>Dataset profiler</strong><small>Checks readiness, column behavior, missingness, duplicates, types, dates, outliers, variants, and PII-like fields.</small></div>
       <div class="architecture-node"><span>03 / Semantics</span><strong>Typed analytical profile</strong><small>Identifies reliable measures, comparison fields, eligible dimensions, labels, and valid hierarchy links.</small></div>

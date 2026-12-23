@@ -4,12 +4,12 @@ Static GitHub Pages portfolio for product engineering, business intelligence, da
 
 ## Information architecture
 
-- **Profile highlights:** THREAD is the full-width flagship release; DQ Check remains the focused analytics proof; the AI Enterprise Conference field report presents independent learning through original visual reconstructions, field notes, follow-up research, and BI/analytics implications.
-- **Featured work:** Mangrok Recipe Vault, Where It Happened, My Seventh Meal, DQ Check Platform, Unified Knowledge Base — AI Brain, HarnessLab — Agentic Harness Builder, Automated ML Pipeline Platform, and Agentic Knowledge & Research Runtime.
+- **Profile highlights:** THREAD is the full-width flagship release; FP&A Variance Copilot remains the focused analytics proof; the AI Enterprise Conference field report presents independent learning through original visual reconstructions, field notes, follow-up research, and BI/analytics implications.
+- **Featured work:** Mangrok Recipe Vault, Where It Happened, My Seventh Meal, FP&A Variance Copilot, Unified Knowledge Base — AI Brain, HarnessLab — Agentic Harness Builder, MLOps Solution Accelerator, and Agentic Knowledge & Research Runtime.
 - **Resume:** source-labeled career history from the available March 2023 resume snapshot, the owner-confirmed current title, education, certifications, skills, and a clear separation between employment and independent portfolio work.
 - **Professional presentation:** a fifteen-slide interactive web presentation explaining the career record, capabilities, portfolio systems, AI philosophy, and professional direction.
 - **Engineering proof:** implementation choices, security boundaries, reproducibility, performance, safe failure behavior, and honest current-state limits.
-- **Advanced exploration:** lazy-loaded graph and analytical explorers for HarnessLab, the AI Brain, DQ Check, and the Automated ML Platform, while retaining the original diagrams and text alternatives.
+- **Advanced exploration:** lazy-loaded graph and analytical explorers for HarnessLab, the AI Brain, the FP&A Variance Copilot, and the MLOps Solution Accelerator, while retaining the original diagrams and text alternatives.
 - **Capabilities:** product/data strategy, applied AI, agent-harness design, platform engineering, security/reliability, measurement, and delivery.
 - **Writing:** working papers on accountable AI systems, decision-grade analytics, technical interviewing, and operating discipline.
 
@@ -92,7 +92,7 @@ css/advanced-exploration.css       G6/ECharts explorer, fallback, fullscreen, an
 css/media.css                      Responsive and print behavior
 css/fixes.css                      Compatibility corrections loaded last
 js/main.js                         Ordered runtime loader
-js/portfolio-ai-enterprise-journey.js  DQ Check and conference field-report highlights
+js/portfolio-ai-enterprise-journey.js  FP&A Variance Copilot and conference field-report highlights
 js/main-core.js                    Theme, navigation, headings, reveals, and project-flow loading
 js/portfolio-resume.js             Resume navigation and homepage career summary
 js/presentation.js                 Slide navigation, keyboard controls, hashes, and fullscreen behavior

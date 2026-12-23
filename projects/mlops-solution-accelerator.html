@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Automated ML Pipeline Platform — Yashu Sharma</title>
+<title>MLOps Solution Accelerator — Yashu Sharma</title>
 <meta name="description" content="An Azure ML pipeline that runs a three-phase model tournament to automatically find and register the best model."><link rel="canonical" href="https://yashumani.github.io/projects/mlops-solution-accelerator.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Automated ML Pipeline Platform — Yashu Sharma">
+<meta property="og:title" content="MLOps Solution Accelerator — Yashu Sharma">
 <meta property="og:description" content="An Azure ML pipeline that runs a three-phase model tournament to automatically find and register the best model.">
 <meta property="og:url" content="https://yashumani.github.io/projects/mlops-solution-accelerator.html">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yashumani.github.io/assets/social/projects-mlops-solution-accelerator.jpg"><meta property="og:image:height" content="630"><meta property="og:image:width" content="1200"><meta property="og:image" content="https://yashumani.github.io/assets/social/projects-mlops-solution-accelerator.jpg">
-<meta name="twitter:title" content="Automated ML Pipeline Platform — Yashu Sharma">
+<meta name="twitter:title" content="MLOps Solution Accelerator — Yashu Sharma">
 <meta name="twitter:description" content="An Azure ML pipeline that runs a three-phase model tournament to automatically find and register the best model.">
 <meta name="theme-color" content="#0b0d10">
 <link rel="icon" href="../assets/images/avatar.jpg" type="image/jpeg">
@@ -29,7 +29,7 @@
 
     <p class="paper-kicker">MLOps / Automated model-selection platform</p>
 
-    <h1 class="reveal">Automated ML Pipeline Platform</h1>
+    <h1 class="reveal">MLOps Solution Accelerator</h1>
     <p class="case-lede reveal">I built one reusable pipeline instead of repeating the same training setup for every dataset. Configuration defines the job, and the data, comparisons, final check, and registered result stay connected.</p>
 
     <p class="stats-line reveal"><strong data-count="457">457</strong> candidate recipes<span class="sep">·</span><strong data-count="18">18</strong> reusable components<span class="sep">·</span><strong data-count="19">19</strong> pipeline steps<span class="sep">·</span><strong data-count="3">3</strong> task types</p><script src="../js/flow-diagrams.js" data-project-flows="true"></script>
@@ -49,7 +49,7 @@
     </div>
 
     <h2 id="visual-overview" class="reveal">Visual overview</h2>
-    <figure class="media-figure diagram-figure mechanism-figure reveal"><div class="mechanism-scroller"><svg class="mechanism-svg mf-wide" viewBox="0 0 960 356" role="img" aria-labelledby="mlo-mech-title mlo-mech-desc"><title id="mlo-mech-title">How the Automated ML Pipeline Platform selects and registers a model</title><desc id="mlo-mech-desc">A dataset and a YAML config enter data validation, then preprocessing, then a Phase A baseline round where PyCaret and FLAML run side by side. The best baseline becomes the Phase A champion and seeds a Phase B search over 457 data-profiled recipes. Optuna tunes the winner, a holdout evaluation scores it, and the result is registered in Azure ML with nested MLflow lineage.</desc><defs><marker id="mlo-mk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-accent"/></marker></defs>
+    <figure class="media-figure diagram-figure mechanism-figure reveal"><div class="mechanism-scroller"><svg class="mechanism-svg mf-wide" viewBox="0 0 960 356" role="img" aria-labelledby="mlo-mech-title mlo-mech-desc"><title id="mlo-mech-title">How the MLOps Solution Accelerator selects and registers a model</title><desc id="mlo-mech-desc">A dataset and a YAML config enter data validation, then preprocessing, then a Phase A baseline round where PyCaret and FLAML run side by side. The best baseline becomes the Phase A champion and seeds a Phase B search over 457 data-profiled recipes. Optuna tunes the winner, a holdout evaluation scores it, and the result is registered in Azure ML with nested MLflow lineage.</desc><defs><marker id="mlo-mk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-accent"/></marker></defs>
 <text class="m-band" x="18" y="30">1 · PREPARE</text>
 <g class="m-node" data-step="1" data-stage="A dataset and a YAML config arrive. The config, not code, defines the task, compute, and stages."><rect x="18" y="46" width="144" height="40" rx="4"/><text x="90" y="64">Dataset</text><text class="m-tag" x="90" y="78">features + target</text><rect x="18" y="98" width="144" height="40" rx="4"/><text x="90" y="116">YAML config</text><text class="m-tag" x="90" y="130">task · compute · stages</text></g>
 <g class="m-edge" data-step="2"><line x1="164" y1="66" x2="192" y2="88" marker-end="url(#mlo-mk)"/><line x1="164" y1="118" x2="192" y2="100" marker-end="url(#mlo-mk)"/><circle class="m-dot" r="3"><animateMotion dur="1.5s" repeatCount="indefinite" path="M164,66 L192,88"/></circle><circle class="m-dot" r="3"><animateMotion dur="1.5s" repeatCount="indefinite" path="M164,118 L192,100"/></circle></g>

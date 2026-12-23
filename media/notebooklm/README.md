@@ -23,7 +23,7 @@ Use NotebookLM to create polished visual assets for each project page:
 | Project | Video output target | Infographic output target |
 |---|---|---|
 | Agentic Knowledge & Research Runtime | `assets/video/agentic-knowledge-runtime/notebooklm-overview.mp4` | `assets/images/agentic-knowledge-runtime/notebooklm-infographic.png` |
-| Automated ML Pipeline Platform | `assets/video/mlops-solution-accelerator/notebooklm-overview.mp4` | `assets/images/mlops-solution-accelerator/notebooklm-infographic.png` |
+| MLOps Solution Accelerator | `assets/video/mlops-solution-accelerator/notebooklm-overview.mp4` | `assets/images/mlops-solution-accelerator/notebooklm-infographic.png` |
 
 ## NotebookLM output notes
 

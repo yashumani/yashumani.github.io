@@ -1,4 +1,4 @@
-# Automated ML Pipeline Platform — NotebookLM Source Packet
+# MLOps Solution Accelerator — NotebookLM Source Packet
 
 Source material for generating video overviews, infographics, and study guides in NotebookLM. Written for narration/summarization, not as a public web page.
 

@@ -32,11 +32,11 @@
         '</article>' +
         '<article class="profile-highlight-card" data-profile-highlight="dq-check">' +
           '<div class="profile-highlight-meta"><strong>02 / Technical proof</strong><span>Decision intelligence</span></div>' +
-          '<h2>DQ Check Platform</h2>' +
+          '<h2>FP&amp;A Variance Copilot</h2>' +
           '<p>Start with the case study that connects data quality, analytical readiness, variance investigation, shared interaction state, and explicit evidence boundaries.</p>' +
           '<div class="profile-highlight-actions">' +
             '<a class="profile-highlight-link profile-highlight-link--primary" href="projects/dq-check-platform.html">Open case study</a>' +
-            '<a class="profile-highlight-link" href="https://yashumani.github.io/drill-down-anamoly/" target="_blank" rel="noopener">Open live prototype</a>' +
+            '<a class="profile-highlight-link" href="https://yashumani.github.io/fpa-variance-copilot/" target="_blank" rel="noopener">Open live prototype</a>' +
           '</div>' +
         '</article>' +
         '<article class="profile-highlight-card profile-highlight-card--journey" data-profile-highlight="ai-enterprise-journey">' +

@@ -56,7 +56,7 @@ AntV G6 views:
 
 The visualization states that the public project is an active scaffold using synthetic examples and an in-memory store. It does not present PostgreSQL persistence, production identity, or hybrid retrieval as completed work.
 
-### DQ Check Platform
+### FP&A Variance Copilot
 
 Apache ECharts views:
 
@@ -66,7 +66,7 @@ Apache ECharts views:
 
 The quality view is categorical. It does not display a measured model score. The investigation view represents attribution and exploration, not causal proof.
 
-### Automated ML Pipeline Platform
+### MLOps Solution Accelerator
 
 Apache ECharts views:
 

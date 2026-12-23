@@ -23,7 +23,7 @@ This note explains the positioning behind the portfolio: the work should be fram
 
 This is not "an AI that writes research summaries." That would be AI-generated. This system is AI-powered because source ingestion is a governed pipeline, every claim is designed to trace back to a specific evidence chunk, a separate critique stage reviews the output before publication, and the system has tests and deployment discipline.
 
-### Automated ML Pipeline Platform
+### MLOps Solution Accelerator
 
 This is not "an AI that picks a model." It is a config-driven system that runs a reproducible tournament, tracks lineage in nested MLflow experiments, and registers a model only after evaluation. AutoML tools and HPO are components inside a reproducible pipeline, not the whole product.
 
