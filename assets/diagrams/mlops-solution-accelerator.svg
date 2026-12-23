@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
-  <title id="title">Automated ML Pipeline Platform architecture</title>
+  <title id="title">MLOps Solution Accelerator architecture</title>
   <desc id="desc">A visual workflow showing data and YAML config entering validation, preprocessing, a PyCaret and FLAML tournament, variant search, Optuna tuning, holdout evaluation, and Azure ML model registration.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -37,7 +37,7 @@
 
   <rect class="bg" width="1200" height="720" rx="28"/>
 
-  <text x="70" y="70" class="title">Automated ML Pipeline Platform</text>
+  <text x="70" y="70" class="title">MLOps Solution Accelerator</text>
   <text x="70" y="104" class="subtitle">Config-driven Azure ML pipeline that searches, tunes, evaluates, and registers the best model.</text>
 
   <g transform="translate(70 155)">

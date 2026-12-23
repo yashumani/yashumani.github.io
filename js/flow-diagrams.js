@@ -270,7 +270,7 @@
 
     'mlops-solution-accelerator.html': {
       id: 'mlops',
-      title: 'Automated ML Pipeline Platform — system architecture and live flow',
+      title: 'MLOps Solution Accelerator — system architecture and live flow',
       copy: 'The architecture separates configuration and data, reusable Azure ML orchestration, competitive search, evaluation evidence, and governed registration.',
       architecture: [
         {

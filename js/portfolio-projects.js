@@ -71,11 +71,11 @@
       '<div class="work-entry-main"><div class="work-entry-meta">' +
       '<span class="status-badge status-live">Live research prototype</span>' +
       '<span>Data quality · Variance investigation · Conversational analytics</span></div>' +
-      '<h3><a href="projects/dq-check-platform.html">DQ Check Platform</a></h3>' +
+      '<h3><a href="projects/dq-check-platform.html">FP&amp;A Variance Copilot</a></h3>' +
       '<p>A browser-based investigation platform that profiles analysis readiness before ranking drivers, then recalculates the full investigation whenever the user narrows the cohort.</p></div>' +
-      '<div class="work-entry-stack" aria-label="DQ Check Platform core skills">' +
+      '<div class="work-entry-stack" aria-label="FP&amp;A Variance Copilot core skills">' +
       '<span>TypeScript</span><span>React</span><span>ECharts</span><span>GitHub Pages</span></div>' +
-      '<a class="work-entry-action" href="projects/dq-check-platform.html" aria-label="Open DQ Check Platform case study">Case study <span aria-hidden="true">↗</span></a>';
+      '<a class="work-entry-action" href="projects/dq-check-platform.html" aria-label="Open FP&amp;A Variance Copilot case study">Case study <span aria-hidden="true">↗</span></a>';
     return article;
   }
 

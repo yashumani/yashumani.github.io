@@ -9,17 +9,17 @@
   sources[slug] = [
     {
       label: 'ForkWise — Open Source Reviewer repository',
-      url: 'https://github.com/yashumani/open-source-reviewer-app',
+      url: 'https://github.com/yashumani/forkwise',
       note: 'Primary implementation, tests, policies, issue history, and current-state evidence for this case study.'
     },
     {
       label: 'ForkWise analyzer rules',
-      url: 'https://github.com/yashumani/open-source-reviewer-app/blob/main/docs/ANALYZER_RULES.md',
+      url: 'https://github.com/yashumani/forkwise/blob/main/docs/ANALYZER_RULES.md',
       note: 'Project documentation for the evidence families, README claim states, five adoption dimensions, decision precedence, confidence rules, and explicit non-claims.'
     },
     {
       label: 'ForkWise Community Preview release evidence',
-      url: 'https://github.com/yashumani/open-source-reviewer-app/blob/main/docs/COMMUNITY_READINESS_EVIDENCE.md',
+      url: 'https://github.com/yashumani/forkwise/blob/main/docs/COMMUNITY_READINESS_EVIDENCE.md',
       note: 'Dated release record for version 0.9.0, validation results, Pages deployment, contributor workflow, and remaining hosted and production work.'
     },
     {

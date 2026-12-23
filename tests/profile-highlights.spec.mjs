@@ -23,7 +23,7 @@ for (const viewport of [
     await expect(flagship.getByRole('heading', { name: 'THREAD — From business question to verified decision' })).toBeVisible();
     await expect(flagship).toContainText('Completed milestone: public community alpha');
     await expect(flagship.getByRole('link', { name: 'Explore visualization studio' })).toHaveAttribute('href', 'https://yashumani.github.io/talk2data-conversational-intelligence/workspace/');
-    await expect(highlights.nth(1).getByRole('heading', { name: 'DQ Check Platform' })).toBeVisible();
+    await expect(highlights.nth(1).getByRole('heading', { name: 'FP&A Variance Copilot' })).toBeVisible();
     await expect(journey.getByRole('heading', { name: 'AI Enterprise Conference — Field Report' })).toBeVisible();
     await expect(journey.getByRole('link', { name: 'Open field report' })).toHaveAttribute('href', journeyUrl);
     await expect(journey.getByRole('link', { name: 'Read key learnings' })).toHaveAttribute('href', journeyUrl + '#learning');

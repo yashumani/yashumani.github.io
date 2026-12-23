@@ -1,4 +1,4 @@
-# NotebookLM prompts: Automated ML Pipeline Platform
+# NotebookLM prompts: MLOps Solution Accelerator
 
 Use these prompts after uploading `mlops-solution-accelerator-source.md` to NotebookLM. If NotebookLM supports adding the SVG diagram as a source in your account, also upload `assets/diagrams/mlops-solution-accelerator.svg`.
 
@@ -20,7 +20,7 @@ Style requirements:
 - Visual style: clean MLOps pipeline explainer, modern diagrams, practical enterprise feel.
 - Tone: credible, precise, confident, low-hype.
 - Avoid: generic AI buzzwords, fake dashboards, confidential employer details, unrealistic performance claims.
-- End frame: "Automated ML Pipeline Platform — reproducible model selection on Azure ML."
+- End frame: "MLOps Solution Accelerator — reproducible model selection on Azure ML."
 
 ## Short vertical video prompt
 
@@ -43,7 +43,7 @@ Use on-screen metric callouts: 457 recipes, 18 components, 19 steps, 3 task fami
 
 Create a single-page infographic for a professional MLOps portfolio.
 
-Title: Automated ML Pipeline Platform
+Title: MLOps Solution Accelerator
 
 Subtitle: Config-driven model tournament from dataset to Azure ML registry.
 

@@ -5,12 +5,12 @@
     'prefrontal-context-layer.html': [
       {
         label: 'Five-layer Taxonomy pilot evidence',
-        url: 'https://github.com/yashumani/Prefrontal-LLM-ASD-STE100/blob/ad68913394ba1551c51846753dcc2cfd167751b6/pilot/TAXONOMY.md',
+        url: 'https://github.com/yashumani/prefrontal-context-layer-workspace/blob/ad68913394ba1551c51846753dcc2cfd167751b6/pilot/TAXONOMY.md',
         note: 'Pinned source for governed slicing and the supported and withheld examples.'
       },
       {
         label: 'Original four-layer release replay',
-        url: 'https://github.com/yashumani/Prefrontal-LLM-ASD-STE100/blob/66a78936b4c098b88fdd08c5d395170d5e6c8cc8/pilot/README.md',
+        url: 'https://github.com/yashumani/prefrontal-context-layer-workspace/blob/66a78936b4c098b88fdd08c5d395170d5e6c8cc8/pilot/README.md',
         note: 'Public architecture and limitations for the separate source-correction walkthrough.'
       },
       {
@@ -50,7 +50,7 @@
       {
         label: 'ISO/IEC 25012:2008 — Data quality model',
         url: 'https://www.iso.org/standard/35736.html',
-        note: 'Published data-quality characteristics. DQ Check applies and extends these ideas in a browser research workflow; it does not claim to originate the standard.'
+        note: 'Published data-quality characteristics. The FP&A Variance Copilot applies and extends these ideas in a browser research workflow; it does not claim to originate the standard.'
       },
       {
         label: 'Microsoft Power BI — Decomposition tree',
@@ -63,8 +63,8 @@
         note: 'Published method for identifying combinations of dimensions that contribute to metric movement.'
       },
       {
-        label: 'Drill-down Anomaly Lab repository',
-        url: 'https://github.com/yashumani/drill-down-anamoly',
+        label: 'FP&A Variance Copilot repository',
+        url: 'https://github.com/yashumani/fpa-variance-copilot',
         note: 'Primary implementation evidence for the project described on this page.'
       }
     ],
@@ -86,7 +86,7 @@
       },
       {
         label: 'Mangrok repository',
-        url: 'https://github.com/yashumani/MANGROK-app-site',
+        url: 'https://github.com/yashumani/mangrok',
         note: 'Primary implementation and current-state evidence for the case study.'
       }
     ],
