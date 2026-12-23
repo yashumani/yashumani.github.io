@@ -5,6 +5,9 @@ const layers = ['Data', 'Metric', 'Taxonomy', 'Ontology', 'Interpretation', 'Con
 test('Prefrontal has two visuals, a six-layer desktop and mobile architecture, and scoped measured timings', async ({ page }) => {
   await page.goto('/projects/prefrontal-context-layer.html');
   await expect(page.locator('main figure')).toHaveCount(2);
+  const stamp = page.locator('.case-review-stamp');
+  expect(await stamp.evaluate(el => el.getBoundingClientRect().top -
+    el.previousElementSibling.getBoundingClientRect().bottom)).toBeGreaterThanOrEqual(0);
   const detailed = page.locator('figure.mechanism-figure');
   await expect(detailed.locator('.mf-wide .pf-six-stack .m-row')).toHaveText(
     layers);

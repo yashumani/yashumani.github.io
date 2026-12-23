@@ -103,6 +103,7 @@
 .pf-map-caption, .pf-map-evidence { font-size: .86rem; }
 .pf-map-caption { color: #ded5ed; margin-top: 12px; }
 .pf-map-evidence { margin-top: 10px; }
+#decision-engine-note + p + .case-review-stamp { margin-top: 0; }
 @media(max-width:680px) {
   .pf-map-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pf-map-actions button { font-size: .88rem; padding: 6px; }
